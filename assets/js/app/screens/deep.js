@@ -1,4 +1,4 @@
-/* Gold and BTC deep analysis (Elite, 10-day free trial for every account). */
+/* Gold and BTC deep analysis (Elite). */
 import { html, api, session, num, pct, upDown, ago, dateTime, skeleton, errorBox, gate, needLogin, labelTag, toMs } from "../core.js";
 import { partsBars, dialMeter, gauge } from "../components.js";
 
@@ -9,9 +9,9 @@ export const btc = (ctx) => deep(ctx, "btc");
 
 async function deep(ctx, asset) {
   const name = asset === "gold" ? "Gold" : "Bitcoin";
-  ctx.top({ title: name + " deep analysis", sub: "Elite, 10-day free trial" });
+  ctx.top({ title: name + " deep analysis", sub: "Elite" });
   if (!session.loggedIn) {
-    ctx.render(html`${needLogin("the " + name + " deep analysis")}<p class="note center">Every account gets a 10-day free trial.</p>`);
+    ctx.render(html`${needLogin("the " + name + " deep analysis")}<p class="note center">Included in Elite, 15 USDT a month.</p>`);
     return;
   }
   ctx.render(skeleton(1, 140) + skeleton(5, 70));
@@ -19,7 +19,7 @@ async function deep(ctx, asset) {
   try { r = await api(asset === "gold" ? "/api/gold/deep" : "/api/btc/deep"); }
   catch (e) {
     if (e.status === 402) {
-      ctx.render(gate("elite", "Your free trial has ended", e.message, ["Daily bullish or bearish verdict with confidence", "Trade plan with entry, stop and two targets",
+      ctx.render(gate("elite", "An Elite feature", e.message, ["Daily bullish or bearish verdict with confidence", "Trade plan with entry, stop and two targets",
         "Dollar, yields, stocks and correlations", "Upcoming events and how " + name.toLowerCase() + " reacted before", "Headlines scored for " + name.toLowerCase()]));
       return;
     }
@@ -29,7 +29,7 @@ async function deep(ctx, asset) {
   const cls = v.includes("bull") ? "bull" : v.includes("bear") ? "bear" : "neutral";
   const pl = r.plan || {}, tech = r.technicals || {}, inter = r.intermarket || {}, ev = r.events || {}, hd = r.headlines || {}, hist = r.history || {}, tr = r.track_record || {}, pos = r.positioning;
   ctx.render(html`
-    ${r.trial && r.trial.active ? html`<div class="panel" style="border-color:rgba(245,185,65,.45)"><b>Free trial: ${r.trial.days_left} day${r.trial.days_left === 1 ? "" : "s"} left</b><p class="note" style="margin:4px 0 10px">Keep the daily verdicts and trade plans with Elite.</p><a class="btn btn-gold btn-sm" href="#/upgrade?plan=elite">Upgrade to Elite</a></div>` : ""}
+    ${r.trial && r.trial.active ? html`<div class="panel" style="border-color:rgba(245,185,65,.45)"><b>Free days left: ${r.trial.days_left}</b><p class="note" style="margin:4px 0 10px">Keep the daily verdicts and trade plans with Elite.</p><a class="btn btn-gold btn-sm" href="#/upgrade?plan=elite">Upgrade to Elite</a></div>` : ""}
     <section class="verdict ${cls}">
       <div class="note">${name} verdict for today</div>
       <div class="v ${cls === "bull" ? "up" : cls === "bear" ? "down" : ""}">${r.verdict_label || r.verdict}</div>

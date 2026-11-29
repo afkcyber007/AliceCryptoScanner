@@ -1,4 +1,4 @@
-/* VIP Signal Rooms: Forex & Gold room, Crypto room (Scalping + Futures). Elite only (not part of the 10-day free trial). */
+/* VIP Signal Rooms: Forex & Gold room, Crypto room (Scalping + Futures). Elite only. */
 import { html, raw, api, session, toast, copy, skeleton, errorBox, ago, icon, featList, loadConfig } from "../core.js";
 import { proInfo } from "../components.js";
 
@@ -8,7 +8,7 @@ import * as push from "../push.js";
 
 const ROOM_OF = { forex: "forex", crypto_scalp: "crypto", crypto_futures: "crypto" };
 const PERKS = ["Forex & Gold VIP: 5–7 entries a day + gold scalps in London and New York",
-  "Crypto Scalping: breakout and squeeze entries on 1,000 Binance pairs",
+  "Crypto Scalping: fast entries on the Binance coins that are moving now",
   "Crypto Futures: 5 targets, stop to break-even after TP2",
   "Instant alerts on your phone and in the browser",
   "Every result tracked on real candles: TP hits and stops"];
@@ -79,7 +79,7 @@ export default async function vip(ctx) {
       ${!data.access ? html`<div class="gate"><div class="emo">👑</div><h2>VIP Signal Rooms are for Elite members</h2>
         <p>See every entry, target and stop the moment it's published, with instant alerts. The results below are real and tracked automatically.</p>${featList(PERKS)}
         <div class="btn-row" style="justify-content:center"><a class="btn btn-gold" href="#/upgrade?plan=elite">Get Elite · 15 USDT a month</a></div>
-        <p class="note">Or 90 USDT a year (save 50%). The VIP rooms are not part of the free trial.</p></div>` : ""}
+        <p class="note">Or 90 USDT a year (save 50%).</p></div>` : ""}
       <h3 class="vip-h">● Live signals <span class="note">${active.length}</span></h3>
       ${active.length ? html`<div class="grid-2">${active.map(card)}</div>` : html`<div class="panel"><div class="empty"><b>Waiting for the best entries</b>The engine only publishes when every filter agrees. Turn on alerts and you'll know the moment a signal is posted.</div></div>`}
       ${(data.recent_wins || []).length ? html`<h3 class="vip-h">🏆 Latest targets hit</h3><div class="vip-wins">${data.recent_wins.map((w) => html`<span><b>${w.display}</b> ${w.side} ✅ ${w.result} hit${w.running ? " · live" : ""} <em>+${w.gain}${w.unit === "pips" ? " pips" : "%"}</em></span>`)}</div>` : ""}

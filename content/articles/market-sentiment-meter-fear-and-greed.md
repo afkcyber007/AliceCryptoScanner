@@ -37,7 +37,7 @@ A price-based mood meter, like the one in Alice, measures what prices are actual
 
 ## The deep analysis meter for gold and Bitcoin
 
-For gold and Bitcoin, Alice goes further. The deep analysis combines the trend on every timeframe, the dollar, yields and stocks, upcoming US data, the news and futures positioning into one score, shown on an analog and digital meter with a confidence level. It is included in the 10-day free trial, also in the Telegram bot.
+For gold and Bitcoin, Alice goes further. The deep analysis combines the trend on every timeframe, the dollar, yields and stocks, upcoming US data, the news and futures positioning into one score, shown on an analog and digital meter with a confidence level. It is part of Elite, and Elite members get it in the Telegram bot too.
 
 [[cta:gold]]
 

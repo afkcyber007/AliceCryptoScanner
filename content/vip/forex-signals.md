@@ -2,20 +2,19 @@
 title: Forex & Gold VIP Signals (XAUUSD) with Entry, SL & TP
 description: Forex and gold (XAUUSD) VIP signals: 5–7 entries a day with stop loss and three targets, gold scalps in London and New York, live alerts and a tracked track record.
 h1: Forex & Gold VIP Signals
-intro: Five to seven forex, gold, silver and index entries a day, plus gold scalps in the busiest sessions. Each one must pass ~30 indicators, the news and the economic calendar.
+intro: Five to seven forex, gold, silver and index entries a day, plus gold scalps in the busiest sessions, each with entry, stop loss and three targets.
 keywords: forex signals, gold signals, xauusd signals, forex vip signals, best forex signals, free forex signals, gold scalping signals, forex signals telegram
 feed: forex
 ---
-## How the forex & gold engine picks a trade
+## What you get in the forex & gold room
 
-The engine scans **28 currency pairs, gold, silver, the Dow Jones and the Nasdaq 100** every five minutes during the London and New York sessions. A signal is published only when all of these agree:
+- **5 to 7 swing signals a day** on the major and cross pairs, gold, silver and the main US indices, Monday to Friday.
+- **Fast gold scalps** in the London and New York sessions when gold is moving.
+- **Entry, stop loss and three targets** in every signal, ready to copy with one tap.
+- **News-aware:** no new trades right before high-impact releases.
+- **Instant alerts** when a signal is published and when each target is hit.
 
-1. **Indicators:** about **30 indicators** (EMA crosses, MACD, RSI, Stochastic, Ichimoku, Supertrend, Parabolic SAR, ADX, Aroon, Vortex, Heikin Ashi and more) vote BUY or SELL on the **H1, H4 and daily** charts, weighted 50 / 30 / 20.
-2. **Headlines:** today's and this week's forex and gold headlines must not point the other way.
-3. **Economic data:** released and upcoming ForexFactory data for each currency must support the trade.
-4. **Volatility:** the pair needs a healthy daily range — enough room for the second target.
-5. **Entry timing:** the 15-minute chart must confirm (price on the right side of the EMA 20, RSI in a healthy zone).
-6. **News safety:** no new trades 30 minutes either side of a high-impact release for that currency.
+Every signal comes from our in-house analysis engine, built and refined by our trading team over years of live trading. The exact method is private, so it stays an advantage for our members.
 
 ## Targets and stops
 
@@ -30,7 +29,7 @@ When **TP2** is hit, close half and move the stop to the entry: the rest of the 
 
 ## Gold scalps in London and New York
 
-A separate engine looks for quick **gold scalps** only in a moving market: the 5-minute and 15-minute trends and the H1 indicators must agree, gold must pull back to the 5-minute EMA 20 and close strongly back in the trend direction, and the headlines must not oppose. At most four scalps per session.
+When gold is moving, the room also posts quick **gold scalps** in the London and New York sessions, each with its own entry, stop and three targets. At most four scalps per session.
 
 [[tg:forex]]
 

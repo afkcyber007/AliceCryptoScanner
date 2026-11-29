@@ -30,7 +30,7 @@ Telegram has become the home of trading signals. It is fast, free to use and wor
 - **Entry, stop loss and several targets** in every signal, plus updates when targets are hit.
 - **Results tracked on real candles**, not screenshots that can be cropped.
 
-The Alice VIP rooms publish every signal with its targets and track the result automatically on live market data. You can see the win rate and each target hit (TP1, TP2, TP3…) before you pay anything, and every account gets a 10-day free trial.
+The Alice VIP rooms publish every signal with its targets and track the result automatically on live market data. You can see the win rate and each target hit (TP1, TP2, TP3…) before you pay anything.
 
 [[cta:vip]]
 

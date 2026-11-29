@@ -1009,3 +1009,5 @@ aside .tg-cta .btn { width: 100%; }
 .rb-day h3 small { color: var(--muted); font: 500 13px var(--body); }
 .rb-note { margin: -4px 0 16px; }
 .plan.pro .btn-tg { font-size: 15px; padding-left: 10px; padding-right: 10px; }
+.plans.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1000px) { .plans.three { grid-template-columns: 1fr; max-width: 560px; margin-inline: auto; } }

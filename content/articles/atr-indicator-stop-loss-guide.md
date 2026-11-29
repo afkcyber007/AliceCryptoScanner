@@ -47,7 +47,7 @@ Because the stop distance comes from ATR, the position size must adapt. A wider 
 
 ## ATR in Alice
 
-The Alice Gold and BTC deep analysis shows the average 4-hour range (ATR) next to every trade plan, and the VIP rooms use ATR-based stops and targets on every signal.
+The Alice Gold and BTC deep analysis shows the average 4-hour range (ATR) next to every trade plan, so you can size your stop to the market.
 
 [[cta:strategy]]
 

@@ -10,8 +10,8 @@ const GROUPS = [
     ["👑", "VIP signal rooms", "Forex & gold · crypto scalping · crypto futures", "#/vip", "elite"],
     ["🏆", "Best Trades", "Top setups in every market", "#/best", "elite"],
     ["🐋", "Whale and unusual activity", "Big orders, pumps and dumps radar", "#/activity", "elite"],
-    ["🥇", "Gold deep analysis", "10-day free trial", "#/gold", "elite"],
-    ["₿", "BTC deep analysis", "10-day free trial", "#/btc", "elite"],
+    ["🥇", "Gold deep analysis", "Verdict, meter and trade plan", "#/gold", "elite"],
+    ["₿", "BTC deep analysis", "Verdict, meter and trade plan", "#/btc", "elite"],
   ]],
   ["Analysis", [
     ["🤖", "AI chart analyzer", "Analyze any pair or upload a chart", "#/ai"],

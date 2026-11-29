@@ -54,17 +54,6 @@
   "Пробный период 10 дней",
   "10 günlük deneme"
  ],
- "5–7 forex, gold, silver and index entries a day plus gold scalps in London and New York. ~30 indicators, the news and the economic calendar must agree.": [
-  "روزانہ 5–7 فاریکس، گولڈ، سلور اور انڈیکس انٹریز، ساتھ لندن اور نیویارک میں گولڈ اسکیلپس۔ تقریباً 30 انڈیکیٹرز، خبریں اور اکنامک کیلنڈر کا متفق ہونا ضروری ہے۔",
-  "रोज़ 5–7 फ़ॉरेक्स, गोल्ड, सिल्वर और इंडेक्स एंट्री, साथ में लंदन और न्यूयॉर्क में गोल्ड स्कैल्प। लगभग 30 इंडिकेटर, ख़बरें और इकोनॉमिक कैलेंडर सहमत होने चाहिए।",
-  "5–7 صفقات يومياً في الفوركس والذهب والفضة والمؤشرات، مع مضاربات سريعة على الذهب في لندن ونيويورك. يجب أن تتفق نحو 30 مؤشراً مع الأخبار والمفكرة الاقتصادية.",
-  "每天 5–7 个外汇、黄金、白银和指数入场点，外加伦敦和纽约时段的黄金剥头皮。约 30 个指标、新闻和经济日历必须一致。",
-  "5–7 entradas al día en forex, oro, plata e índices, más scalps de oro en Londres y Nueva York. ~30 indicadores, las noticias y el calendario económico deben coincidir.",
-  "5–7 entradas por dia em forex, ouro, prata e índices, mais scalps de ouro em Londres e Nova York. ~30 indicadores, as notícias e o calendário econômico precisam concordar.",
-  "5 à 7 entrées par jour sur le forex, l'or, l'argent et les indices, plus des scalps sur l'or à Londres et New York. ~30 indicateurs, l'actualité et le calendrier économique doivent concorder.",
-  "5–7 входов в день по форексу, золоту, серебру и индексам плюс скальпинг золота в Лондоне и Нью-Йорке. ~30 индикаторов, новости и экономический календарь должны совпадать.",
-  "Günde 5–7 forex, altın, gümüş ve endeks girişi, ayrıca Londra ve New York'ta altın scalp işlemleri. ~30 gösterge, haberler ve ekonomik takvim aynı yönü göstermeli."
- ],
  "A ready-to-run expert advisor for MetaTrader 4 and 5. It trades for you 24/5 with a stop loss on every trade. Backtest: 98.14% winning trades, profit factor 19.33.": [
   "MetaTrader 4 اور 5 کے لیے تیار ایکسپرٹ ایڈوائزر۔ ہر ٹریڈ پر اسٹاپ لاس کے ساتھ 24/5 آپ کے لیے ٹریڈ کرتا ہے۔ بیک ٹیسٹ: 98.14% جیتنے والی ٹریڈز، پرافٹ فیکٹر 19.33۔",
   "MetaTrader 4 और 5 के लिए तैयार एक्सपर्ट एडवाइज़र। हर ट्रेड पर स्टॉप लॉस के साथ 24/5 आपके लिए ट्रेड करता है। बैकटेस्ट: 98.14% जीतने वाले ट्रेड, प्रॉफ़िट फ़ैक्टर 19.33।",
@@ -108,17 +97,6 @@
   "Acheté et géré dans notre bot Telegram",
   "Покупка и управление в нашем Telegram-боте",
   "Telegram botumuzdan satın alınır ve yönetilir"
- ],
- "Breakout and squeeze entries on the 15-minute chart across ~1,000 Binance spot pairs and perpetuals, with three targets.": [
-  "تقریباً 1,000 بائنانس اسپاٹ اور پرپیچوئل جوڑوں پر 15 منٹ چارٹ کی بریک آؤٹ اور اسکویز انٹریز، تین ٹارگٹس کے ساتھ۔",
-  "लगभग 1,000 Binance स्पॉट और परपेचुअल जोड़ों पर 15 मिनट चार्ट की ब्रेकआउट और स्क्वीज़ एंट्री, तीन टारगेट के साथ।",
-  "صفقات اختراق وانضغاط على إطار 15 دقيقة عبر نحو 1,000 زوج فوري ودائم على Binance، مع ثلاثة أهداف.",
-  "在约 1,000 个 Binance 现货和永续合约上，基于 15 分钟图的突破和挤压入场，三个目标位。",
-  "Entradas de ruptura y squeeze en el gráfico de 15 minutos en ~1.000 pares spot y perpetuos de Binance, con tres objetivos.",
-  "Entradas de rompimento e squeeze no gráfico de 15 minutos em ~1.000 pares spot e perpétuos da Binance, com três alvos.",
-  "Entrées de cassure et de squeeze sur le graphique 15 minutes sur ~1 000 paires spot et perpétuelles Binance, avec trois objectifs.",
-  "Входы на пробоях и сжатиях на 15-минутном графике по ~1 000 спотовым и бессрочным парам Binance, с тремя целями.",
-  "~1.000 Binance spot ve perpetual paritesinde 15 dakikalık grafikte kırılım ve sıkışma girişleri, üç hedefle."
  ],
  "Choose Forex & Gold, Crypto Scalping or Crypto Futures": [
   "فاریکس اور گولڈ، کرپٹو اسکیلپنگ یا کرپٹو فیوچرز چنیں",
@@ -494,17 +472,6 @@
   "Включайте и выключайте оповещения в Telegram в любой момент",
   "Telegram uyarılarını istediğiniz zaman açıp kapatın"
  ],
- "USDT-M perpetual entries confirmed on 15m, 1H and 4H, a volume surge and the Bitcoin trend. Five targets, stop to break-even after TP2.": [
-  "15m، 1H اور 4H، والیوم اضافے اور بٹ کوائن ٹرینڈ سے تصدیق شدہ USDT-M پرپیچوئل انٹریز۔ پانچ ٹارگٹس، TP2 کے بعد اسٹاپ بریک ایون پر۔",
-  "15m, 1H और 4H, वॉल्यूम उछाल और बिटकॉइन ट्रेंड से पुष्ट USDT-M परपेचुअल एंट्री। पाँच टारगेट, TP2 के बाद स्टॉप ब्रेक-ईवन पर।",
-  "صفقات عقود USDT-M الدائمة مؤكدة على 15m و1H و4H مع ارتفاع الحجم واتجاه البيتكوين. خمسة أهداف، ونقل الوقف إلى نقطة التعادل بعد TP2.",
-  "经 15m、1H 和 4H、成交量放大及比特币趋势确认的 USDT-M 永续合约入场。五个目标，TP2 后止损移至保本。",
-  "Entradas en perpetuos USDT-M confirmadas en 15m, 1H y 4H, con aumento de volumen y la tendencia de Bitcoin. Cinco objetivos, stop a break-even tras TP2.",
-  "Entradas em perpétuos USDT-M confirmadas em 15m, 1H e 4H, com alta de volume e a tendência do Bitcoin. Cinco alvos, stop no zero a zero após o TP2.",
-  "Entrées sur perpétuels USDT-M confirmées en 15m, 1H et 4H, avec un pic de volume et la tendance du Bitcoin. Cinq objectifs, stop au point mort après TP2.",
-  "Входы по бессрочным USDT-M, подтверждённые на 15m, 1H и 4H, всплеском объёма и трендом биткоина. Пять целей, стоп в безубыток после TP2.",
-  "15m, 1H ve 4H, hacim artışı ve Bitcoin trendiyle onaylanan USDT-M perpetual girişleri. Beş hedef, TP2'den sonra stop başa baş."
- ],
  "VIP signal rooms (forex, crypto scalping, crypto futures)": [
   "VIP سگنل رومز (فاریکس، کرپٹو اسکیلپنگ، کرپٹو فیوچرز)",
   "VIP सिग्नल रूम (फ़ॉरेक्स, क्रिप्टो स्कैल्पिंग, क्रिप्टो फ़्यूचर्स)",
@@ -603,5 +570,115 @@
   "Trois moteurs de signaux tournent 24h/24 sur notre serveur. Chaque signal est suivi jusqu'à ses objectifs et son stop sur des bougies réelles : les résultats sont réels. Les membres Elite reçoivent chaque entrée dès sa publication.",
   "Три движка сигналов работают 24/7 на нашем сервере. Каждый сигнал отслеживается до целей и стопа на реальных свечах, поэтому результаты настоящие. Участники Elite получают каждый вход сразу после публикации.",
   "Üç sinyal motoru sunucumuzda 7/24 çalışır. Her sinyal gerçek mumlarda hedeflerine ve stopuna kadar izlenir, yani sonuçlar gerçektir. Elite üyeler her girişi yayınlandığı anda alır."
+ ],
+ "5–7 forex, gold, silver and index entries a day plus gold scalps in London and New York, each with entry, stop loss and three targets.": [
+  "روزانہ 5–7 فاریکس، گولڈ، سلور اور انڈیکس انٹریز، ساتھ لندن اور نیویارک میں گولڈ اسکیلپس، ہر ایک انٹری، اسٹاپ لاس اور تین ٹارگٹس کے ساتھ۔",
+  "रोज़ 5–7 फ़ॉरेक्स, गोल्ड, सिल्वर और इंडेक्स एंट्री, साथ में लंदन और न्यूयॉर्क में गोल्ड स्कैल्प, हर एक एंट्री, स्टॉप लॉस और तीन टारगेट के साथ।",
+  "5–7 صفقات يومياً في الفوركس والذهب والفضة والمؤشرات، مع مضاربات سريعة على الذهب في لندن ونيويورك، كل منها بدخول ووقف خسارة وثلاثة أهداف.",
+  "每天 5–7 个外汇、黄金、白银和指数入场点，外加伦敦和纽约时段的黄金剥头皮，每个都有入场、止损和三个目标。",
+  "5–7 entradas al día en forex, oro, plata e índices, más scalps de oro en Londres y Nueva York, cada una con entrada, stop loss y tres objetivos.",
+  "5–7 entradas por dia em forex, ouro, prata e índices, mais scalps de ouro em Londres e Nova York, cada uma com entrada, stop loss e três alvos.",
+  "5 à 7 entrées par jour sur le forex, l'or, l'argent et les indices, plus des scalps sur l'or à Londres et New York, chacune avec entrée, stop loss et trois objectifs.",
+  "5–7 входов в день по форексу, золоту, серебру и индексам плюс скальпинг золота в Лондоне и Нью-Йорке, каждый с входом, стоп-лоссом и тремя целями.",
+  "Günde 5–7 forex, altın, gümüş ve endeks girişi, ayrıca Londra ve New York'ta altın scalp işlemleri; her biri giriş, zarar durdur ve üç hedefle."
+ ],
+ "Fast entries on the Binance spot pairs and perpetuals that are moving right now, with three targets and a clear stop.": [
+  "بائنانس کے اسپاٹ اور پرپیچوئل جوڑوں پر تیز انٹریز جو ابھی حرکت میں ہیں، تین ٹارگٹس اور واضح اسٹاپ کے ساتھ۔",
+  "Binance के उन स्पॉट और परपेचुअल जोड़ों पर तेज़ एंट्री जो अभी चल रहे हैं, तीन टारगेट और साफ़ स्टॉप के साथ।",
+  "صفقات سريعة على أزواج Binance الفورية والدائمة التي تتحرك الآن، مع ثلاثة أهداف ووقف واضح.",
+  "针对当前正在异动的 Binance 现货和永续合约的快速入场，三个目标和明确止损。",
+  "Entradas rápidas en los pares spot y perpetuos de Binance que se mueven ahora, con tres objetivos y un stop claro.",
+  "Entradas rápidas nos pares spot e perpétuos da Binance que estão se movendo agora, com três alvos e um stop claro.",
+  "Entrées rapides sur les paires spot et perpétuelles Binance qui bougent maintenant, avec trois objectifs et un stop clair.",
+  "Быстрые входы по спотовым и бессрочным парам Binance, которые движутся прямо сейчас, с тремя целями и чётким стопом.",
+  "Şu anda hareket eden Binance spot ve perpetual paritelerinde hızlı girişler; üç hedef ve net bir stop."
+ ],
+ "Long and short entries on the most liquid USDT-M perpetuals. Five targets, stop to break-even after TP2.": [
+  "سب سے زیادہ لیکوئڈ USDT-M پرپیچوئلز پر لانگ اور شارٹ انٹریز۔ پانچ ٹارگٹس، TP2 کے بعد اسٹاپ بریک ایون پر۔",
+  "सबसे लिक्विड USDT-M परपेचुअल पर लॉन्ग और शॉर्ट एंट्री। पाँच टारगेट, TP2 के बाद स्टॉप ब्रेक-ईवन पर।",
+  "صفقات شراء وبيع على أكثر عقود USDT-M الدائمة سيولة. خمسة أهداف، ونقل الوقف إلى نقطة التعادل بعد TP2.",
+  "在流动性最好的 USDT-M 永续合约上做多做空。五个目标，TP2 后止损移至保本。",
+  "Entradas largas y cortas en los perpetuos USDT-M más líquidos. Cinco objetivos, stop a break-even tras TP2.",
+  "Entradas long e short nos perpétuos USDT-M mais líquidos. Cinco alvos, stop no zero a zero após o TP2.",
+  "Entrées longues et courtes sur les perpétuels USDT-M les plus liquides. Cinq objectifs, stop au point mort après TP2.",
+  "Лонги и шорты по самым ликвидным бессрочным USDT-M. Пять целей, стоп в безубыток после TP2.",
+  "En likit USDT-M perpetual'larda long ve short girişler. Beş hedef, TP2'den sonra stop başa baş."
+ ],
+ "Elite members": [
+  "ایلیٹ ممبرز",
+  "एलीट मेंबर",
+  "أعضاء Elite",
+  "Elite 会员",
+  "Miembros Elite",
+  "Membros Elite",
+  "Membres Elite",
+  "Участники Elite",
+  "Elite üyeler"
+ ],
+ "Get Elite": [
+  "ایلیٹ حاصل کریں",
+  "एलीट पाएं",
+  "احصل على Elite",
+  "获取 Elite",
+  "Consigue Elite",
+  "Assine o Elite",
+  "Obtenir Elite",
+  "Получить Elite",
+  "Elite'i alın"
+ ],
+ "Premium from 10 USDT a month": [
+  "پریمیم 10 USDT ماہانہ سے",
+  "प्रीमियम 10 USDT महीना से",
+  "Premium من 10 USDT شهرياً",
+  "Premium 每月 10 USDT 起",
+  "Premium desde 10 USDT al mes",
+  "Premium a partir de 10 USDT por mês",
+  "Premium dès 10 USDT par mois",
+  "Premium от 10 USDT в месяц",
+  "Premium ayda 10 USDT'den"
+ ],
+ "Crypto, forex and gold scanner with VIP signal rooms, a market mood meter, Gold & BTC deep analysis and alerts. On Android, iPhone and web.": [
+  "VIP سگنل رومز، مارکیٹ موڈ میٹر، گولڈ اور BTC ڈیپ اینالیسس اور الرٹس کے ساتھ کرپٹو، فاریکس اور گولڈ اسکینر۔ اینڈرائیڈ، آئی فون اور ویب پر۔",
+  "VIP सिग्नल रूम, मार्केट मूड मीटर, गोल्ड और BTC डीप एनालिसिस और अलर्ट के साथ क्रिप्टो, फ़ॉरेक्स और गोल्ड स्कैनर। Android, iPhone और वेब पर।",
+  "ماسح للكريبتو والفوركس والذهب مع غرف إشارات VIP ومقياس مزاج السوق وتحليل عميق للذهب والبيتكوين وتنبيهات. على أندرويد وآيفون والويب.",
+  "加密、外汇和黄金扫描器，含 VIP 信号室、市场情绪仪表、黄金与 BTC 深度分析和提醒。支持 Android、iPhone 和网页。",
+  "Escáner de cripto, forex y oro con salas de señales VIP, medidor del ánimo del mercado, análisis profundo de oro y BTC y alertas. En Android, iPhone y web.",
+  "Scanner de cripto, forex e ouro com salas de sinais VIP, medidor de humor do mercado, análise profunda de ouro e BTC e alertas. No Android, iPhone e web.",
+  "Scanner crypto, forex et or avec salles de signaux VIP, jauge d'humeur du marché, analyse approfondie de l'or et du BTC et alertes. Sur Android, iPhone et web.",
+  "Сканер крипты, форекса и золота с VIP-комнатами сигналов, индикатором настроения рынка, глубоким анализом золота и BTC и оповещениями. На Android, iPhone и в вебе.",
+  "VIP sinyal odaları, piyasa havası göstergesi, altın ve BTC derin analizi ve uyarılarla kripto, forex ve altın tarayıcısı. Android, iPhone ve web'de."
+ ],
+ "Daily verdict, analog meter and trade plan": [
+  "روزانہ فیصلہ، اینالاگ میٹر اور ٹریڈ پلان",
+  "रोज़ का फ़ैसला, एनालॉग मीटर और ट्रेड प्लान",
+  "حكم يومي ومقياس تناظري وخطة تداول",
+  "每日结论、模拟仪表和交易计划",
+  "Veredicto diario, medidor analógico y plan de trading",
+  "Veredito diário, medidor analógico e plano de trade",
+  "Verdict quotidien, jauge analogique et plan de trading",
+  "Ежедневный вывод, аналоговый индикатор и торговый план",
+  "Günlük karar, analog gösterge ve işlem planı"
+ ],
+ "How much does Alice Forex/Crypto Scanner cost?": [
+  "ایلس فاریکس/کرپٹو اسکینر کی قیمت کتنی ہے؟",
+  "Alice फ़ॉरेक्स/क्रिप्टो स्कैनर की क़ीमत कितनी है?",
+  "كم تكلفة Alice Forex/Crypto Scanner؟",
+  "Alice 外汇/加密扫描器多少钱？",
+  "¿Cuánto cuesta Alice Forex/Crypto Scanner?",
+  "Quanto custa o Alice Forex/Crypto Scanner?",
+  "Combien coûte Alice Forex/Crypto Scanner ?",
+  "Сколько стоит Alice Forex/Crypto Scanner?",
+  "Alice Forex/Crypto Scanner ne kadar?"
+ ],
+ "Premium costs 10 USDT a month (70 a year) and Elite 15 USDT a month (90 a year). Elite Pro, with every VIP signal in your Telegram, is 35 USDT a month. One plan works on the website, Android and iPhone. The guides, news and calculators on this website stay free for everyone.": [
+  "پریمیم 10 USDT ماہانہ (70 سالانہ) اور ایلیٹ 15 USDT ماہانہ (90 سالانہ) ہے۔ ایلیٹ پرو، ہر VIP سگنل آپ کے ٹیلیگرام میں، 35 USDT ماہانہ ہے۔ ایک پلان ویب سائٹ، اینڈرائیڈ اور آئی فون پر چلتا ہے۔ اس ویب سائٹ کی گائیڈز، خبریں اور کیلکولیٹرز سب کے لیے مفت رہتے ہیں۔",
+  "प्रीमियम 10 USDT महीना (70 साल) और एलीट 15 USDT महीना (90 साल) है। एलीट प्रो, हर VIP सिग्नल आपके टेलीग्राम में, 35 USDT महीना है। एक प्लान वेबसाइट, Android और iPhone पर चलता है। इस वेबसाइट की गाइड, ख़बरें और कैलकुलेटर सबके लिए मुफ़्त रहते हैं।",
+  "يكلف Premium ‏10 USDT شهرياً (70 سنوياً) وElite ‏15 USDT شهرياً (90 سنوياً). أما Elite Pro مع كل إشارة VIP في تيليجرام فيكلف 35 USDT شهرياً. خطة واحدة تعمل على الموقع وأندرويد وآيفون. تبقى الأدلة والأخبار والحاسبات على هذا الموقع مجانية للجميع.",
+  "Premium 每月 10 USDT（每年 70），Elite 每月 15 USDT（每年 90）。Elite Pro 将每个 VIP 信号发到你的 Telegram，每月 35 USDT。一个套餐可在网站、Android 和 iPhone 上使用。本网站的指南、新闻和计算器对所有人免费。",
+  "Premium cuesta 10 USDT al mes (70 al año) y Elite 15 USDT al mes (90 al año). Elite Pro, con cada señal VIP en tu Telegram, cuesta 35 USDT al mes. Un plan sirve en la web, Android y iPhone. Las guías, noticias y calculadoras de este sitio siguen gratis para todos.",
+  "O Premium custa 10 USDT por mês (70 por ano) e o Elite 15 USDT por mês (90 por ano). O Elite Pro, com cada sinal VIP no seu Telegram, custa 35 USDT por mês. Um plano funciona no site, Android e iPhone. Os guias, notícias e calculadoras deste site continuam grátis para todos.",
+  "Premium coûte 10 USDT par mois (70 par an) et Elite 15 USDT par mois (90 par an). Elite Pro, avec chaque signal VIP sur votre Telegram, coûte 35 USDT par mois. Un seul abonnement fonctionne sur le site, Android et iPhone. Les guides, l'actualité et les calculateurs de ce site restent gratuits pour tous.",
+  "Premium стоит 10 USDT в месяц (70 в год), Elite — 15 USDT в месяц (90 в год). Elite Pro с каждым VIP-сигналом в вашем Telegram — 35 USDT в месяц. Один план работает на сайте, Android и iPhone. Гайды, новости и калькуляторы на сайте остаются бесплатными для всех.",
+  "Premium ayda 10 USDT (yılda 70), Elite ayda 15 USDT (yılda 90). Her VIP sinyali Telegram'ınıza gönderen Elite Pro ayda 35 USDT. Tek plan web sitesi, Android ve iPhone'da çalışır. Bu sitedeki rehberler, haberler ve hesaplayıcılar herkes için ücretsiz kalır."
  ]
 }

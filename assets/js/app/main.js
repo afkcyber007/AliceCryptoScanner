@@ -85,7 +85,7 @@ function drawShell(activeTab, path) {
     + (A.bot ? `<a class="side-channel bot" href="${A.bot}" target="_blank" rel="noopener">${icon.telegram}<span><b>AliceCryptoScanner Bot</b><small>All tools and market news on Telegram</small></span></a>` : "");
   $("#side-foot").innerHTML = ch + (u
     ? `<div class="panel" style="padding:12px"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><b style="font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(u.name || u.email)}</b><span class="plan-badge ${p}">${p[0].toUpperCase() + p.slice(1)}</span></div>${p === "free" ? `<a class="btn btn-gold btn-sm btn-block" style="margin-top:10px" href="#/upgrade">Upgrade</a>` : ""}</div>`
-    : `<div class="panel" style="padding:12px"><b style="font-size:14px">10-day free trial</b><p class="note" style="margin:4px 0 10px">Every free tool for 10 days. No payment needed.</p><a class="btn btn-gold btn-sm btn-block" href="#/signup">Start free trial</a><a class="btn btn-quiet btn-sm btn-block" href="#/login">Log in</a></div>`);
+    : `<div class="panel" style="padding:12px"><b style="font-size:14px">Premium from 10 USDT</b><p class="note" style="margin:4px 0 10px">The full scanner, alerts, analysis and every pro tool.</p><a class="btn btn-gold btn-sm btn-block" href="#/signup">Create account</a><a class="btn btn-quiet btn-sm btn-block" href="#/login">Log in</a></div>`);
 }
 function setTop({ title = "Alice", sub = "", actions = null, back: showBack = false } = {}) {
   $("#top-title").textContent = title;
@@ -97,7 +97,7 @@ function setTop({ title = "Alice", sub = "", actions = null, back: showBack = fa
   const alertsBtn = `<a class="icon-btn" href="#/alerts" aria-label="Alerts">${icon.bell}${unseenAlerts ? '<span class="dot"></span>' : ""}</a>`;
   const langBtn = `<a class="icon-btn lang-btn" href="#/language" aria-label="Language" title="Language">${icon.globe}<small>${lang.toUpperCase()}</small></a>`;
   const themeBtn = `<button class="icon-btn theme-ic" type="button" data-theme-toggle aria-label="Dark or light mode" title="Dark or light mode">${document.documentElement.getAttribute("data-theme") === "light" ? icon.moon : icon.sun}</button>`;
-  $("#top-actions").innerHTML = actions != null ? String(actions) : (session.user ? coins + themeBtn + langBtn + alertsBtn : themeBtn + langBtn + `<a class="btn btn-gold btn-sm" href="#/signup">Free trial</a>`);
+  $("#top-actions").innerHTML = actions != null ? String(actions) : (session.user ? coins + themeBtn + langBtn + alertsBtn : themeBtn + langBtn + `<a class="btn btn-gold btn-sm" href="#/login">Log in</a>`);
 }
 $("#back-btn").addEventListener("click", () => back());
 
@@ -138,14 +138,14 @@ async function render() {
   }
   updateAd();
 }
-/* ------------------------------------------------------------------ 10-day free trial, then Premium or Elite */
+/* ------------------------------------------------------------------ members only: Premium or Elite (no free trial) */
 const OPEN_ROUTES = /^\/(upgrade|telegram|elite-pro|pay\/|payments|profile|edit-profile|password|delete|contact|install|notifications|language|login|signup|forgot|rewards|spin|exchanges)/;
-const TRIAL_DAYS = 10;
+const TRIAL_DAYS = 0;          // the server decides (TRIAL_DAYS setting); default: no free trial
 function access() {
   const u = session.user;
   if (!u) return session.loggedIn ? "loading" : "guest";
   if (plan() !== "free") return "paid";
-  return u.access || "trial";
+  return u.access || "expired";
 }
 function daysLeft() {
   const end = Number((session.user || {}).trial_ends_at || 0);
@@ -157,13 +157,13 @@ function gateFor(path) {
   if (OPEN_ROUTES.test(path)) return "";
   const a = access();
   const perks = PERKS.map((x) => `<li>${icon.check || "✓"}<span>${esc(x)}</span></li>`).join("");
-  if (a === "guest") return `<div class="paywall"><div class="pw-emo">🎁</div><h1>Start your ${TRIAL_DAYS}-day free trial</h1>
-    <p class="muted">Create a free account to use the scanner, alerts, news, calculators and the academy for ${TRIAL_DAYS} days. No payment needed.</p>
+  if (a === "guest") return `<div class="paywall"><div class="pw-emo">👑</div><h1>Alice is for members</h1>
+    <p class="muted">Log in, or create your account and choose a plan, to use the scanner, VIP signals, alerts, analysis and every pro tool.</p>
     <ul class="pw-list">${perks}</ul>
-    <div class="btn-row" style="justify-content:center"><a class="btn btn-gold" href="#/signup">Start free trial</a><a class="btn btn-line" href="#/login">I have an account</a></div>
-    <p class="note">After the trial: Premium 10 USDT a month (70 a year) · Elite 15 USDT a month (90 a year) · Elite Pro 35 USDT a month (250 a year, in Telegram).</p></div>`;
-  if (a === "expired") return `<div class="paywall"><div class="pw-emo">🔒</div><h1>Your free trial has ended</h1>
-    <p class="muted">Choose a plan to unlock Alice again. Your account, watchlist and alerts are kept.</p>
+    <div class="btn-row" style="justify-content:center"><a class="btn btn-gold" href="#/signup">Create account</a><a class="btn btn-line" href="#/login">I have an account</a></div>
+    <p class="note">Premium 10 USDT a month (70 a year) · Elite 15 USDT a month (90 a year) · Elite Pro 35 USDT a month (250 a year, in Telegram).</p></div>`;
+  if (a === "expired") return `<div class="paywall"><div class="pw-emo">🔒</div><h1>Choose your plan</h1>
+    <p class="muted">Pick Premium or Elite to unlock Alice. Your account, watchlist and alerts are kept.</p>
     <div class="pw-plans three">
       <a class="pw-plan" href="#/upgrade?plan=premium"><b>⭐ Premium</b><span class="pw-price">10 USDT<small>/month</small></span><span class="pw-alt">or 70 USDT a year · save 42%</span><span class="btn btn-blue btn-sm">Get Premium</span></a>
       <a class="pw-plan best" href="#/upgrade?plan=elite"><em>Best value</em><b>👑 Elite</b><span class="pw-price">15 USDT<small>/month</small></span><span class="pw-alt">or 90 USDT a year · save 50%</span><span class="btn btn-gold btn-sm">Get Elite</span></a>
@@ -181,7 +181,7 @@ function trialBar(path) {
   const d = daysLeft();
   bar.hidden = false;
   bar.className = "trial-bar" + (d <= 3 ? " urgent" : "");
-  bar.innerHTML = `<span>🎁 Free trial: <b>${d} ${d === 1 ? "day" : "days"} left</b>. Premium from 10 USDT a month.</span><a class="btn btn-gold btn-sm" href="#/upgrade">Upgrade</a>`;
+  bar.innerHTML = `<span>🎁 Free days left: <b>${d}</b>. Premium from 10 USDT a month.</span><a class="btn btn-gold btn-sm" href="#/upgrade">Upgrade</a>`;
 }
 on("user", () => {
   const { path } = parseHash();

@@ -509,9 +509,7 @@ def plans_html(app: str = "") -> str:
     app = app or f"{BASE}app/"
     def li(items):
         return "".join(f"<li>{ICONS['check']}<span>[[{esc(x)}]]</span></li>" for x in items)
-    cards = [f'''<div class="plan"><span class="plan-ic">🌱</span><h3>[[Free trial]]</h3><p class="muted" style="margin:0">[[Try every free tool before you choose a plan]]</p>
-  <div class="price">$0</div><div class="alt">[[10 days, then Premium or Elite]]</div><ul>{li(FREE_FEATURES)}</ul>
-  <a class="btn btn-line" href="{app}#/signup">[[Start your 10-day free trial]]</a></div>''']
+    cards = []          # no free trial: Premium, Elite and Elite Pro
     for p in DEFAULT_PLANS:
         feat = p["id"] == "elite"
         save = round(100 - p["yearly"] / (p["monthly"] * 12) * 100)
@@ -530,7 +528,7 @@ def plans_html(app: str = "") -> str:
   <div class="alt">[[or]] ${pro['yearly']:.2f} [[a year]], [[save]] {pro_save}%</div>
   <ul>{li(pro['features'])}</ul>
   <a class="btn btn-tg" href="{bot}?start=elitepro" rel="noopener" target="_blank">{ICONS.get("tgfill", "")}[[Get Elite Pro in Telegram]]</a></div>''')
-    return (f'<div class="plans four">{"".join(cards)}</div>'
+    return (f'<div class="plans three">{"".join(cards)}</div>'
             '<p class="pay-note">[[Website payments: USDT (TRC20 or BEP20) or Bitcoin, activated by our team after checking the '
             'transaction, usually within a few hours. In the Android app you can also pay with Google Play.]] '
             '[[Or earn Premium free with coins from spins, referrals and partner exchanges.]]</p>')
@@ -567,7 +565,7 @@ def downloads_html() -> str:
 
 
 HOME_FAQ = [
-    ("Is Alice Forex/Crypto Scanner free?", "Every new account gets a 10-day free trial with the scanner on the 1H, 4H and 1D timeframes, alerts, news and the tools. After the trial, Premium costs 10 USDT a month (70 a year) and Elite 15 USDT a month (90 a year). The guides, news and calculators on this website stay free for everyone."),
+    ("How much does Alice Forex/Crypto Scanner cost?", "Premium costs 10 USDT a month (70 a year) and Elite 15 USDT a month (90 a year). Elite Pro, with every VIP signal in your Telegram, is 35 USDT a month. One plan works on the website, Android and iPhone. The guides, news and calculators on this website stay free for everyone."),
     ("Can I use Alice on iPhone?", "Yes. Open the web app in Safari, tap Share and choose Add to Home Screen. Alice then opens full screen from its own icon, like a normal app. A native App Store version is on the way."),
     ("Is my website account the same as my app account?", "Yes. Log in with the same email and password on the website, the Android app and iPhone. Your plan, alerts, coins and settings follow you."),
     ("How do I pay on the website?", "On the website you pay with USDT (TRC20 or BEP20) or Bitcoin. Send the exact amount shown, paste the transaction ID and add a screenshot. Our team checks the payment and activates your plan, usually within a few hours."),
@@ -597,7 +595,7 @@ FREE_TOOLS = [  # emoji, name, description, app route
 ]
 PRO_TOOLS = [  # emoji, name, description, tier, app route
     ("🏆", "Best Trades", "Top setups in every market with entry, stop loss and two targets", "elite", "#/best"),
-    ("🥇", "Gold and BTC deep analysis", "Daily verdict and trade plan. Included in the 10-day free trial", "elite", "#/gold"),
+    ("🥇", "Gold and BTC deep analysis", "Daily verdict, analog meter and trade plan", "elite", "#/gold"),
     ("🐋", "Whale and unusual activity radar", "Big orders, pumps, dumps and money flow with instant alerts", "elite", "#/activity"),
     ("🌐", "Every market and timeframe", "All forex pairs, gold, oil, indices, US stocks and 1M to 1M", "premium", "#/scanner"),
     ("🧭", "Multi-timeframe matrix", "15M, 1H, 4H and 1D scores side by side", "premium", "#/scanner"),
@@ -614,7 +612,7 @@ COMPARE = [  # feature, free, premium, elite   ("✓" = included, "🔒" = locke
     ("Forex, gold, oil, indices, US stocks", "Major pairs", "✓", "✓"),
     ("Best Trades", "🔒", "🔒", "✓"),
     ("VIP signal rooms (forex, crypto scalping, crypto futures)", "🔒", "🔒", "✓"),
-    ("Gold and BTC deep analysis", "10-day trial", "🔒", "✓"),
+    ("Gold and BTC deep analysis", "🔒", "🔒", "✓"),
     ("Whale and unusual activity radar", "Preview", "Preview", "✓ + alerts"),
     ("Market analysis", "3 a day", "Unlimited", "Unlimited"),
     ("AI chart analyzer", "1 a day", "15 a day", "50 a day"),
@@ -669,8 +667,9 @@ def compare_html() -> str:
         return f'<td>[[{esc(v)}]]</td>' if v != "—" else '<td class="muted">—</td>'
     def pro(f: str, c: str) -> str:            # Elite Pro = Elite + the Telegram alerts
         return "✓ Telegram" if f.startswith("VIP signals and target hits in Telegram") else c
-    rows = "".join(f'<tr><th scope="row">[[{esc(f)}]]</th>{cell(a)}{cell(b)}{cell(c)}{cell(pro(f, c))}</tr>' for f, a, b, c in COMPARE)
-    return (f'<div class="table-wrap compare"><table><thead><tr><th scope="col">[[Feature]]</th><th scope="col">[[Free]]</th>'
+    rows = "".join(f'<tr><th scope="row">[[{esc(f)}]]</th>{cell(b)}{cell(c)}{cell(pro(f, c))}</tr>'
+                   for f, _free, b, c in COMPARE)
+    return (f'<div class="table-wrap compare"><table><thead><tr><th scope="col">[[Feature]]</th>'
             f'<th scope="col">⭐ Premium</th><th scope="col" class="elite-col">👑 Elite</th><th scope="col" class="pro-col">💎 Elite Pro</th>'
             f'</tr></thead><tbody>{rows}</tbody></table></div>')
 
@@ -941,11 +940,11 @@ def robot_box_html(app: str = "", compact: bool = False) -> str:
 
 VIP_FEEDS = [
     ("forex", "forex-signals", "💹", "Forex & Gold VIP Signals",
-     "5–7 forex, gold, silver and index entries a day plus gold scalps in London and New York. ~30 indicators, the news and the economic calendar must agree.", "fx"),
+     "5–7 forex, gold, silver and index entries a day plus gold scalps in London and New York, each with entry, stop loss and three targets.", "fx"),
     ("crypto_scalp", "crypto-scalping-signals", "⚡", "Crypto Scalping Signals",
-     "Breakout and squeeze entries on the 15-minute chart across ~1,000 Binance spot pairs and perpetuals, with three targets.", "cr"),
+     "Fast entries on the Binance spot pairs and perpetuals that are moving right now, with three targets and a clear stop.", "cr"),
     ("crypto_futures", "crypto-futures-signals", "🏦", "Crypto Futures Signals",
-     "USDT-M perpetual entries confirmed on 15m, 1H and 4H, a volume surge and the Bitcoin trend. Five targets, stop to break-even after TP2.", "cr"),
+     "Long and short entries on the most liquid USDT-M perpetuals. Five targets, stop to break-even after TP2.", "cr"),
 ]
 
 
@@ -994,10 +993,10 @@ def build_vip_pages(arts: list[dict]) -> None:
         others = "".join(f'<a class="tool-link" href="{BASE}{slug}/"><span class="ic" aria-hidden="true">{emo}</span><span><b>{esc(title)}</b>'
                          f'<span>{esc(desc[:70])}…</span></span></a>' for fid, slug, emo, title, desc, _c in VIP_FEEDS if fid != feed)
         page = f'''<div class="wrap vip-page {'acc-cr' if crypto else 'acc-fx'}">
-  <header class="page-head">{crumbs_html(crumbs)}<span class="tag gold">[[Elite · free in the 10-day trial]]</span>
+  <header class="page-head">{crumbs_html(crumbs)}<span class="tag gold">[[Elite members]]</span>
     <h1>{esc(meta["h1"])}</h1><p class="lead">{esc(meta["intro"])}</p>
     <div class="hero-actions"><a class="btn btn-gold btn-lg" href="{room_btn}">👑 [[Open the VIP room]]</a>
-      <a class="btn btn-line" href="{app}#/signup">[[Start the 10-day free trial]]</a></div></header>
+      <a class="btn btn-line" href="{app}#/upgrade?plan=elite">[[Get Elite]]</a></div></header>
   <section aria-label="Live track record">{cards}</section>
   {ad("slot-top")}
   <div class="layout">
@@ -1012,7 +1011,7 @@ def build_vip_pages(arts: list[dict]) -> None:
 </div>'''
         svc = {"@type": "Service", "name": meta["h1"], "url": url(path), "serviceType": "Trading signals",
                "provider": {"@id": url("#org")}, "areaServed": "Worldwide", "description": meta["description"],
-               "offers": {"@type": "Offer", "price": "15", "priceCurrency": "USD", "description": "Elite plan, monthly · 10-day free trial"}}
+               "offers": {"@type": "Offer", "price": "15", "priceCurrency": "USD", "description": "Elite plan, monthly"}}
         write_page(path, title=meta["title"], description=meta["description"], body=page, nav="vip",
                    jsonld=ld(ORG, svc, crumbs_ld(crumbs), faq_ld(faq)), dock="crypto" if crypto else ("forex" if feed else ""),
                    extra_js=f'<script src="{BASE}assets/js/live-widgets.js?v={VERSION}" defer></script>', sitemap=("0.9", TODAY.isoformat()))
@@ -1035,8 +1034,7 @@ def build_home(arts: list[dict], lang: str) -> None:
     app_ld = {"@type": "SoftwareApplication", "name": "Alice Forex/Crypto Scanner", "operatingSystem": "Android, iOS, Web",
               "applicationCategory": "FinanceApplication", "url": url(), "image": url("static/img/icons/icon-512.png"),
               "description": SITE["description"], "inLanguage": [c for c, _ in SITE_LANGS],
-              "offers": [{"@type": "Offer", "price": "0", "priceCurrency": "USD", "name": "10-day free trial"},
-                         {"@type": "Offer", "price": "10", "priceCurrency": "USD", "name": "Premium monthly"},
+              "offers": [{"@type": "Offer", "price": "10", "priceCurrency": "USD", "name": "Premium monthly"},
                          {"@type": "Offer", "price": "15", "priceCurrency": "USD", "name": "Elite monthly"}]}
     website = {"@type": "WebSite", "@id": url("#site"), "name": "Alice Forex/Crypto Scanner", "url": url(), "publisher": {"@id": url("#org")}}
     faq_items = [(localize(f"[[{q}]]", lang), localize(f"[[{a}]]", lang)) for q, a in HOME_FAQ]
@@ -1044,7 +1042,7 @@ def build_home(arts: list[dict], lang: str) -> None:
         f'\n<link rel="alternate" hreflang="x-default" href="{url()}">'
     title = ("Free Crypto, Forex & Gold Scanner | Alice Forex/Crypto Scanner" if lang == "en" else
              localize("[[Alice Forex/Crypto Scanner: free crypto, forex and gold market scanner]]", lang))
-    desc = localize("[[Crypto, forex and gold scanner with VIP signal rooms, a market mood meter, Gold & BTC deep analysis and alerts. 10-day free trial on Android, iPhone and web.]]", lang)
+    desc = localize("[[Crypto, forex and gold scanner with VIP signal rooms, a market mood meter, Gold & BTC deep analysis and alerts. On Android, iPhone and web.]]", lang)
     write_page(lang_home(lang), title=title, og_title="Alice Forex/Crypto Scanner", description=desc,
                body=localize(body, lang), jsonld=ld(ORG, website, app_ld, faq_ld(faq_items)),
                extra_js=f'<script src="{BASE}assets/js/board.js?v={VERSION}" defer></script><script src="{BASE}assets/js/live-widgets.js?v={VERSION}" defer></script>', sitemap=("1.0" if lang == "en" else "0.8", ""),
@@ -1060,14 +1058,14 @@ def build_special(arts: list[dict]) -> None:
     pricing_faq = [
         ("Which payment methods can I use?", "On the website: USDT on TRC20 (TRON) or BEP20 (BNB Smart Chain), or Bitcoin. In the Android app from Google Play you can also pay with Google Play billing."),
         ("How fast is my plan activated?", "After you submit the transaction ID and screenshot, our team checks the payment on the blockchain and activates your plan, usually within a few hours. You get a notification in the app when it is active."),
-        ("What happens after the 10-day free trial?", "The scanner and the app's tools need Premium or Elite after the trial. Your account, watchlist and alerts are kept, and the guides, news and calculators on this website stay free. Premium costs 10 USDT a month or 70 a year, Elite 15 USDT a month or 90 a year."),
+        ("Is there a free plan?", "The app's scanner, signals and tools are for Premium and Elite members. The guides, news and calculators on this website stay free for everyone, and you can see the live VIP results before you join. Premium costs 10 USDT a month or 70 a year, Elite 15 USDT a month or 90 a year."),
         ("Do I need a separate plan for the app and the website?", "No. One plan works everywhere: website, Android and iPhone. Just log in with the same email."),
         ("Can I earn Premium for free?", "Yes. Spin the wheel and invite friends to collect coins. 5,000 coins convert into one month of Premium and 10,000 coins into one month of Elite."),
         ("What is Elite Pro?", "Elite Pro is Elite plus every VIP signal and every target hit sent straight to your Telegram the moment it is published. You choose the rooms (Forex & Gold, Crypto Scalping, Crypto Futures) and can switch the alerts on or off at any time. It costs 35 USDT a month or 250 USDT a year and is bought in our Telegram bot. Your Alice account gets Elite automatically."),
-        ("Can I get a refund?", "Crypto payments cannot be reversed on the blockchain, so please use your 10-day free trial before you upgrade. If something goes wrong with your plan, contact support on Telegram and we will help."),
+        ("Can I get a refund?", "Crypto payments cannot be reversed on the blockchain, so please check the live results and the free tools on this website before you buy. If something goes wrong with your plan, contact support on Telegram and we will help."),
     ]
     body = f'''<div class="wrap"><header class="page-head">{crumbs_html(crumbs)}<h1>Plans and pricing</h1>
-<p class="lead">Every new account gets a 10-day free trial. Then choose Premium from 10 USDT a month, Elite from 15 USDT a month, or Elite Pro from 35 USDT a month with every VIP trade in your Telegram. Save up to 50% with a yearly plan. One plan covers the website, Android and iPhone.</p></header>
+<p class="lead">Choose Premium from 10 USDT a month, Elite from 15 USDT a month, or Elite Pro from 35 USDT a month with every VIP trade in your Telegram. Save up to 50% with a yearly plan. One plan covers the website, Android and iPhone.</p></header>
 {plans_html()}
 <h2 style="margin-top:48px">Compare every feature</h2>
 {compare_html()}
@@ -1075,8 +1073,8 @@ def build_special(arts: list[dict]) -> None:
     product = {"@type": "Product", "name": "Alice Forex/Crypto Scanner Premium and Elite", "brand": {"@type": "Brand", "name": "Alice Forex/Crypto Scanner"},
                "offers": [{"@type": "Offer", "price": f"{p['monthly']:.2f}", "priceCurrency": "USD", "name": f"{p['label']} monthly", "url": url("pricing/")} for p in DEFAULT_PLANS]
                + [{"@type": "Offer", "price": f"{ELITE_PRO['monthly']:.2f}", "priceCurrency": "USD", "name": "Elite Pro monthly (Telegram VIP alerts)", "url": url("pricing/")}]}
-    write_page("pricing/", title="Pricing: Free Trial, Premium, Elite & Elite Pro | Alice Scanner",
-               description="10-day free trial, then Premium 10 USDT a month, Elite 15 USDT a month, or Elite Pro 35 USDT a month with every VIP signal in Telegram. Pay with USDT or Bitcoin.",
+    write_page("pricing/", title="Pricing: Premium, Elite & Elite Pro Plans | Alice Scanner",
+               description="Premium 10 USDT a month, Elite 15 USDT a month, or Elite Pro 35 USDT a month with every VIP signal in Telegram. Pay with USDT or Bitcoin.",
                body=body, nav="pricing", jsonld=ld(ORG, product, crumbs_ld(crumbs), faq_ld(pricing_faq)),
                extra_js=f'<script src="{BASE}assets/js/board.js?v={VERSION}" defer></script>', sitemap=("0.8", ""))
 
@@ -1264,7 +1262,7 @@ def tg_cta(kind: str) -> str:
 TOOL_CTAS = {
     "crypto": ("Scan every crypto pair with Alice", "Scores from 0 to 100 on every timeframe, whale radar, funding and open interest, and Best Trades with entry, stop loss and targets.", "Free + Elite", "#/scanner"),
     "forex": ("Find the strongest forex setups", "Forex scanner, currency strength meter, sessions and the economic calendar with AI impact analysis.", "Free + Premium", "#/strength"),
-    "gold": ("Get today's gold trade plan", "Daily XAU/USD verdict with key levels, entry zone, stop loss and two targets. Free in the 10-day trial.", "Elite", "#/gold"),
+    "gold": ("Get today's gold trade plan", "Daily XAU/USD verdict with key levels, entry zone, stop loss and two targets.", "Elite", "#/gold"),
     "strategy": ("Let Alice find the setups", "Best Trades: the top setups in every market with entry, stop loss and two targets, updated all day.", "Elite", "#/best"),
     "basics": ("Practise with the free tools", "Position size and risk calculator, Fibonacci, pivots, alerts and the trading academy.", "Free", "#/tools"),
     "news": ("Turn the news into a plan", "Check the scanner score, the economic calendar and the AI chart analyzer before you trade the headline.", "Free", "#/calendar"),
@@ -1722,17 +1720,17 @@ def build_ai_files(arts: list[dict]) -> None:
              "It scores every market from 0 to 100 on every timeframe, lists Best Trades with entry, stop loss and targets, "
              "and includes Gold and BTC deep analysis, an AI chart analyzer, a whale radar, price alerts, a currency strength meter, "
              "forex and crypto peak hours, an economic calendar, live market news, 20 free trading calculators and a 48-lesson academy. "
-             "It works on the web, Android and iPhone with one account, in 10 languages. New accounts get a 10-day free trial; then Premium "
+             "It works on the web, Android and iPhone with one account, in 10 languages. Premium "
              "costs 10 USDT a month (70 a year) and Elite 15 USDT a month (90 a year). The guides, news and calculators on the website stay free. "
              "The Alice team also offers automatic trading robots (expert advisors) for MT4 and MT5: a forex EA (EUR/USD backtest: 645 trades, "
              "98.14% winning trades, profit factor 19.33, max drawdown 16.47%), a gold (XAUUSD) EA and a crypto EA, with daily live results and client reviews.", "",
              "## Main pages",
              f"- [Home]({url('')}): what Alice does, plans and download",
              f"- [Web app]({url('app/')}): the scanner in the browser, free sign-up",
-             f"- [Pricing]({url('pricing/')}): 10-day free trial, Premium (10 USDT/month), Elite (15 USDT/month) and Elite Pro (35 USDT/month, VIP signals in Telegram) compared",
+             f"- [Pricing]({url('pricing/')}): Premium (10 USDT/month), Elite (15 USDT/month) and Elite Pro (35 USDT/month, VIP signals in Telegram) compared",
              f"- [VIP trading signals]({url('vip-signals/')}): forex & gold, crypto scalping and crypto futures signal rooms with alerts and a tracked record",
-             f"- [Forex & gold VIP signals]({url('forex-signals/')}): 5-7 entries a day from a ~30-indicator + news + calendar confluence engine",
-             f"- [Crypto scalping signals]({url('crypto-scalping-signals/')}): 15-minute breakout and squeeze entries on Binance spot and perps",
+             f"- [Forex & gold VIP signals]({url('forex-signals/')}): 5-7 forex, gold and index entries a day with entry, stop loss and three targets",
+             f"- [Crypto scalping signals]({url('crypto-scalping-signals/')}): fast entries on the Binance coins that are moving now, spot and perps",
              f"- [Crypto futures signals]({url('crypto-futures-signals/')}): USDT-M perpetual entries with five targets",
              f"- [Automatic trading robots (EA)]({url('trading-robots/')}): forex, gold and crypto robots for MT4 and MT5 with daily live results and client reviews",
              f"- [Forex automatic trading robot / EA]({url('trading-robots/forex-ea/')}): EUR/USD EA with the full MT4 backtest report",

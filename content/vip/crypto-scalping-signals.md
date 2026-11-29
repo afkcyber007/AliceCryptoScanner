@@ -1,28 +1,24 @@
 ---
-title: Crypto Scalping Signals: Binance Spot & Perps, 15m Entries
-description: Crypto scalping signals on Binance spot and perpetuals: breakout and squeeze entries on the 15-minute chart with three targets, stop loss and live alerts.
+title: Crypto Scalping Signals: Binance Spot & Perps, Fast Entries
+description: Crypto scalping VIP signals on Binance spot and perpetuals with entry, stop loss, three targets and live alerts. Fast entries on the coins that are moving now.
 h1: Crypto Scalping Signals
-intro: Fast breakout and squeeze entries on the 15-minute chart, picked from about 1,000 Binance spot pairs and perpetuals that are pumping, dumping or coiling.
+intro: Fast entries on the Binance coins that are moving right now, spot and perpetuals, each with entry, stop loss, three targets and instant alerts.
 keywords: crypto scalping signals, crypto signals, binance signals, bitcoin signals, altcoin signals, crypto day trading signals, crypto vip signals
 feed: crypto_scalp
 ---
-## How the scalping engine works
+## What you get in the scalping room
 
-Every five minutes the engine reads the **whole Binance market — about 500 spot pairs and 500 USDT perpetuals** — and sorts them into four groups:
+- **Fast long and short entries** on Binance spot pairs and USDT perpetuals, around the clock.
+- **Only coins that are really moving:** the engine watches the whole Binance market and picks the strongest opportunities.
+- **Entry, stop loss and three targets** in every signal, sized to each coin's volatility.
+- **Instant alerts** on your phone and in your browser when a signal is published and when each target is hit.
+- **Tracked results:** every signal is followed to its targets or its stop, nothing is deleted.
 
-- **Already pumping:** up strongly on rising volume and holding the highs.
-- **Ready to pump:** volume building while the range squeezes under resistance.
-- **Already dumping:** down strongly on rising volume and pinned to the lows.
-- **Ready to dump:** volume building while price rolls under the 50 EMA.
-
-It also ranks the biggest coins by strength and adds today's crypto headlines. The best candidates then need one of two entry models on the **15-minute chart**:
-
-1. **Breakout:** price takes out the 20-bar high (or low) with the EMA 20 above the EMA 50, RSI in a healthy band and volume above average.
-2. **Squeeze:** a tight range resolves with a volume thrust of at least 1.6× — an earlier entry before the crowd.
+The scalping engine was built and tested by our crypto team over years of live trading. Its exact rules stay private, so the edge stays with our members.
 
 ## Targets and stop
 
-Targets and stop scale with each coin's volatility (ATR): **TP1 = 1 × ATR, TP2 = 2 × ATR, TP3 = 3.5 × ATR, stop = 1.3 × ATR**. Perpetual funding is checked too: negative funding under a rising price is squeeze fuel, crowded positive funding is a warning.
+Every signal shows **TP1, TP2 and TP3** and a stop loss in percent. Take part profit at TP1, more at TP2, and move the stop to the entry after TP2.
 
 Learn more: [crypto futures for beginners](site:learn/crypto-futures-trading-for-beginners/), [the best time to trade crypto](site:learn/best-time-to-trade-crypto/) and [crypto trading bots compared](site:learn/best-crypto-trading-bot-guide/).
 

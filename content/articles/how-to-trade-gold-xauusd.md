@@ -73,7 +73,7 @@ Gold can move $20 to $40 in minutes on big news. A trader who uses the same 0.5 
 
 ## Gold deep analysis in Alice
 
-The Gold Deep Analysis in the Alice app combines everything above into one daily verdict: technicals on every timeframe, the dollar index, US yields, silver and stocks, upcoming high-impact events with what each outcome usually means for gold, how gold reacted to recent releases, live headlines and a trade plan with entry, stop and targets. It is part of Elite, with a 7-day free trial for every account.
+The Gold Deep Analysis in the Alice app combines everything above into one daily verdict: technicals on every timeframe, the dollar index, US yields, silver and stocks, upcoming high-impact events with what each outcome usually means for gold, how gold reacted to recent releases, live headlines and a trade plan with entry, stop and targets. It is part of Elite.
 
 [[app]]
 
