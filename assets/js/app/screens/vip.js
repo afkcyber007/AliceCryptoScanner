@@ -1,4 +1,4 @@
-/* VIP Signal Rooms: Forex & Gold room, Crypto room (Scalping + Futures). Elite + the 10-day free trial. */
+/* VIP Signal Rooms: Forex & Gold room, Crypto room (Scalping + Futures). Elite only (not part of the 10-day free trial). */
 import { html, raw, api, session, toast, copy, skeleton, errorBox, ago, icon, featList, loadConfig } from "../core.js";
 import { proInfo } from "../components.js";
 
@@ -72,14 +72,14 @@ export default async function vip(ctx) {
           <div><b>${s.all_targets}</b><span>hit every target</span></div>
           <div><b>${s.active}</b><span>live now</span></div></div>
         ${s.tp_hits ? html`<div class="vip-tps">${Object.entries(s.tp_hits).map(([k, v]) => html`<span><b>${v}</b> ${k} ✅</span>`)}<span class="note">targets hit · every TP counts as a win</span></div>` : ""}
-        ${data.state === "trial" && data.plan !== "elite" ? html`<p class="note" style="margin:10px 0 0">🎁 Included in your 10-day free trial. Keep the rooms with <a href="#/upgrade?plan=elite">Elite, 15 USDT a month</a>.</p>` : ""}
+        
       </section>
       ${session.user && session.user.pro ? html`<a class="banner pro-banner" href="#/elite-pro"><span class="emo">💎</span><span><b>Elite Pro is active</b><span class="muted">These signals also arrive in your Telegram. Tap to manage your rooms.</span></span>${icon.chev}</a>`
         : html`<button type="button" class="banner pro-banner" data-elitepro><span class="emo">💎</span><span><b>Get these signals in Telegram — Elite Pro</b><span class="muted">Every entry and every target hit, instantly. ${proInfo(cfgCache).monthly} USDT a month.</span></span>${icon.chev}</button>`}
-      ${!data.access ? html`<div class="gate"><div class="emo">👑</div><h2>VIP Signal Rooms are an Elite feature</h2>
+      ${!data.access ? html`<div class="gate"><div class="emo">👑</div><h2>VIP Signal Rooms are for Elite members</h2>
         <p>See every entry, target and stop the moment it's published, with instant alerts. The results below are real and tracked automatically.</p>${featList(PERKS)}
         <div class="btn-row" style="justify-content:center"><a class="btn btn-gold" href="#/upgrade?plan=elite">Get Elite · 15 USDT a month</a></div>
-        <p class="note">Or 90 USDT a year (save 50%).</p></div>` : ""}
+        <p class="note">Or 90 USDT a year (save 50%). The VIP rooms are not part of the free trial.</p></div>` : ""}
       <h3 class="vip-h">● Live signals <span class="note">${active.length}</span></h3>
       ${active.length ? html`<div class="grid-2">${active.map(card)}</div>` : html`<div class="panel"><div class="empty"><b>Waiting for the best entries</b>The engine only publishes when every filter agrees. Turn on alerts and you'll know the moment a signal is posted.</div></div>`}
       ${(data.recent_wins || []).length ? html`<h3 class="vip-h">🏆 Latest targets hit</h3><div class="vip-wins">${data.recent_wins.map((w) => html`<span><b>${w.display}</b> ${w.side} ✅ ${w.result} hit${w.running ? " · live" : ""} <em>+${w.gain}${w.unit === "pips" ? " pips" : "%"}</em></span>`)}</div>` : ""}

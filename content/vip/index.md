@@ -24,7 +24,7 @@ Every signal comes with an **entry, a stop loss and several take-profit targets*
 
 ## Who can use the rooms?
 
-The VIP signal rooms are part of **Elite** (15 USDT a month or 90 USDT a year). Every new account gets them free during the **10-day free trial**. Our free Telegram groups post selected signals and daily analysis for everyone.
+The VIP signal rooms are part of **Elite** (15 USDT a month or 90 USDT a year). They are not part of the free trial, so the signals stay exclusive to paying members. Anyone can see the live results before joining. Our free Telegram groups post selected signals and daily analysis for everyone.
 
 [[tg:forex]]
 
@@ -43,7 +43,7 @@ With **Elite Pro** (35 USDT a month or 250 USDT a year) every new signal from th
 Every signal that reaches TP1, TP2, TP3 or a further target counts as a win, also while it is still running. A loss is a signal stopped out before any target. Signals that expire without a target or a stop are left out of the win rate.
 
 ### Are these signals free?
-Every new account gets all three rooms free for 10 days. After the trial the rooms are part of the Elite plan, 15 USDT a month or 90 USDT a year.
+The rooms are part of the Elite plan, 15 USDT a month or 90 USDT a year. They are not included in the 10-day free trial, but you can see every result before you join.
 
 ### How do I get the signals on my phone?
 Open a room in the Alice app or web app and tap "Turn on alerts". You'll get a notification for every new signal and every target hit.

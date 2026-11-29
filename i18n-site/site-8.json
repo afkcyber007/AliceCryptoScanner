@@ -472,17 +472,6 @@
   "Стрелки показывают часовой сканер Alice по крипте, форексу, золоту и индексам. Слева медвежье, справа бычье.",
   "İbreler Alice'in 1 saatlik tarayıcısını kripto, forex, altın ve endekslerde okur. Sol düşüş, sağ yükseliş."
  ],
- "Three signal engines run 24/7 on our server. Every signal is tracked to its targets and stop on real candles, so the results you see are real. Elite members, and everyone in the 10-day free trial, get every entry the moment it is published.": [
-  "تین سگنل انجن ہمارے سرور پر 24/7 چلتے ہیں۔ ہر سگنل کو حقیقی کینڈلز پر اس کے ٹارگٹس اور اسٹاپ تک ٹریک کیا جاتا ہے، اس لیے نتائج حقیقی ہیں۔ ایلیٹ ممبرز اور 10 دن کے مفت ٹرائل والے ہر انٹری شائع ہوتے ہی پاتے ہیں۔",
-  "तीन सिग्नल इंजन हमारे सर्वर पर 24/7 चलते हैं। हर सिग्नल को असली कैंडल पर उसके टारगेट और स्टॉप तक ट्रैक किया जाता है, इसलिए नतीजे असली हैं। एलीट मेंबर और 10 दिन के मुफ़्त ट्रायल वाले हर एंट्री प्रकाशित होते ही पाते हैं।",
-  "ثلاثة محركات إشارات تعمل 24/7 على خادمنا. تُتابع كل إشارة حتى أهدافها ووقفها على شموع حقيقية، لذا فالنتائج حقيقية. يحصل أعضاء Elite وكل من في التجربة المجانية لمدة 10 أيام على كل صفقة لحظة نشرها.",
-  "三个信号引擎在我们的服务器上 24/7 运行。每个信号都在真实 K 线上跟踪到目标和止损，所以你看到的结果是真实的。Elite 会员和 10 天免费试用用户可在发布的第一时间获得每个入场点。",
-  "Tres motores de señales funcionan 24/7 en nuestro servidor. Cada señal se sigue hasta sus objetivos y stop en velas reales, así que los resultados son reales. Los miembros Elite y todos en la prueba gratis de 10 días reciben cada entrada al instante.",
-  "Três motores de sinais rodam 24/7 no nosso servidor. Cada sinal é acompanhado até os alvos e o stop em velas reais, então os resultados são reais. Membros Elite e todos no teste grátis de 10 dias recebem cada entrada na hora.",
-  "Trois moteurs de signaux tournent 24h/24 sur notre serveur. Chaque signal est suivi jusqu'à ses objectifs et son stop sur des bougies réelles : les résultats sont réels. Les membres Elite, et tous ceux en essai gratuit de 10 jours, reçoivent chaque entrée dès sa publication.",
-  "Три движка сигналов работают 24/7 на нашем сервере. Каждый сигнал отслеживается до целей и стопа на реальных свечах, поэтому результаты настоящие. Участники Elite и все в бесплатном 10-дневном периоде получают каждый вход сразу после публикации.",
-  "Üç sinyal motoru sunucumuzda 7/24 çalışır. Her sinyal gerçek mumlarda hedeflerine ve stopuna kadar izlenir, yani sonuçlar gerçektir. Elite üyeler ve 10 günlük ücretsiz denemedeki herkes her girişi yayınlandığı anda alır."
- ],
  "Trading robots (EA)": [
   "ٹریڈنگ روبوٹس (EA)",
   "ट्रेडिंग रोबोट (EA)",
@@ -603,5 +592,16 @@
   "signaux gagnants (TP1+)",
   "прибыльные сигналы (TP1+)",
   "kazanan sinyaller (TP1+)"
+ ],
+ "Three signal engines run 24/7 on our server. Every signal is tracked to its targets and stop on real candles, so the results you see are real. Elite members get every entry the moment it is published.": [
+  "تین سگنل انجن ہمارے سرور پر 24/7 چلتے ہیں۔ ہر سگنل کو حقیقی کینڈلز پر اس کے ٹارگٹس اور اسٹاپ تک ٹریک کیا جاتا ہے، اس لیے نتائج حقیقی ہیں۔ ایلیٹ ممبرز ہر انٹری شائع ہوتے ہی پاتے ہیں۔",
+  "तीन सिग्नल इंजन हमारे सर्वर पर 24/7 चलते हैं। हर सिग्नल को असली कैंडल पर उसके टारगेट और स्टॉप तक ट्रैक किया जाता है, इसलिए नतीजे असली हैं। एलीट मेंबर हर एंट्री प्रकाशित होते ही पाते हैं।",
+  "ثلاثة محركات إشارات تعمل 24/7 على خادمنا. تُتابع كل إشارة حتى أهدافها ووقفها على شموع حقيقية، لذا فالنتائج حقيقية. يحصل أعضاء Elite على كل صفقة لحظة نشرها.",
+  "三个信号引擎在我们的服务器上 24/7 运行。每个信号都在真实 K 线上跟踪到目标和止损，所以你看到的结果是真实的。Elite 会员可在发布的第一时间获得每个入场点。",
+  "Tres motores de señales funcionan 24/7 en nuestro servidor. Cada señal se sigue hasta sus objetivos y stop en velas reales, así que los resultados son reales. Los miembros Elite reciben cada entrada al instante.",
+  "Três motores de sinais rodam 24/7 no nosso servidor. Cada sinal é acompanhado até os alvos e o stop em velas reais, então os resultados são reais. Membros Elite recebem cada entrada na hora.",
+  "Trois moteurs de signaux tournent 24h/24 sur notre serveur. Chaque signal est suivi jusqu'à ses objectifs et son stop sur des bougies réelles : les résultats sont réels. Les membres Elite reçoivent chaque entrée dès sa publication.",
+  "Три движка сигналов работают 24/7 на нашем сервере. Каждый сигнал отслеживается до целей и стопа на реальных свечах, поэтому результаты настоящие. Участники Elite получают каждый вход сразу после публикации.",
+  "Üç sinyal motoru sunucumuzda 7/24 çalışır. Her sinyal gerçek mumlarda hedeflerine ve stopuna kadar izlenir, yani sonuçlar gerçektir. Elite üyeler her girişi yayınlandığı anda alır."
  ]
 }

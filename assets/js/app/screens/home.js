@@ -27,7 +27,7 @@ export default async function home(ctx) {
 
       ${meterPanel(meter, meterGroup)}
 
-      <a class="banner vip" href="#/vip"><span class="emo">👑</span><span><b>VIP Signal Rooms</b><span>Forex & gold, crypto scalping and crypto futures signals with live alerts.${p === "elite" ? "" : " Elite · free in your 10-day trial."}</span></span><span aria-hidden="true">${icon.chev}</span></a>
+      <a class="banner vip" href="#/vip"><span class="emo">👑</span><span><b>VIP Signal Rooms</b><span>Forex & gold, crypto scalping and crypto futures signals with live alerts.${p === "elite" ? "" : " Elite members only · see the live results."}</span></span><span aria-hidden="true">${icon.chev}</span></a>
 
       <section>
         <div class="panel-head" style="margin-bottom:10px"><h2 style="font-size:18px;color:var(--gold)">Market discussion rooms</h2><span class="note">Join traders live</span></div>
