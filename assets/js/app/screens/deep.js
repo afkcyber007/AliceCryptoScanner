@@ -29,7 +29,6 @@ async function deep(ctx, asset) {
   const cls = v.includes("bull") ? "bull" : v.includes("bear") ? "bear" : "neutral";
   const pl = r.plan || {}, tech = r.technicals || {}, inter = r.intermarket || {}, ev = r.events || {}, hd = r.headlines || {}, hist = r.history || {}, tr = r.track_record || {}, pos = r.positioning;
   ctx.render(html`
-    ${r.trial && r.trial.active ? html`<div class="panel" style="border-color:rgba(245,185,65,.45)"><b>Free days left: ${r.trial.days_left}</b><p class="note" style="margin:4px 0 10px">Keep the daily verdicts and trade plans with Elite.</p><a class="btn btn-gold btn-sm" href="#/upgrade?plan=elite">Upgrade to Elite</a></div>` : ""}
     <section class="verdict ${cls}">
       <div class="note">${name} verdict for today</div>
       <div class="v ${cls === "bull" ? "up" : cls === "bear" ? "down" : ""}">${r.verdict_label || r.verdict}</div>

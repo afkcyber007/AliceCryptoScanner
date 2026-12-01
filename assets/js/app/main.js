@@ -140,16 +140,11 @@ async function render() {
 }
 /* ------------------------------------------------------------------ members only: Premium or Elite (no free trial) */
 const OPEN_ROUTES = /^\/(vip|upgrade|telegram|elite-pro|pay\/|payments|profile|edit-profile|password|delete|contact|install|notifications|language|login|signup|forgot|rewards|spin|exchanges)/;
-const TRIAL_DAYS = 0;          // the server decides (TRIAL_DAYS setting); default: no free trial
 function access() {
   const u = session.user;
   if (!u) return session.loggedIn ? "loading" : "guest";
   if (plan() !== "free") return "paid";
-  return u.access || "expired";
-}
-function daysLeft() {
-  const end = Number((session.user || {}).trial_ends_at || 0);
-  return end ? Math.max(0, Math.ceil((end - Date.now()) / 864e5)) : TRIAL_DAYS;
+  return "expired";              // no free trial: every free account (old or new) must choose Premium or Elite
 }
 const PERKS = ["Every market scored 0 to 100 on every timeframe", "VIP signal rooms: forex & gold and crypto futures",
   "Gold and BTC deep analysis, AI chart analyzer and whale radar", "Alerts, news, calendar and all pro tools"];
@@ -173,20 +168,16 @@ function gateFor(path) {
     <p class="note">Pay with USDT or Bitcoin on the website, or Google Play in the Android app. Or <a href="#/rewards">earn Premium with coins</a>.</p></div>`;
   return "";
 }
-function trialBar(path) {
-  let bar = document.getElementById("trial-bar");
-  if (!bar) { bar = document.createElement("div"); bar.id = "trial-bar"; $("#view").before(bar); }
-  const a = access();
-  if (a !== "trial" || /^\/(upgrade|pay\/)/.test(path)) { bar.hidden = true; return; }
-  const d = daysLeft();
-  bar.hidden = false;
-  bar.className = "trial-bar" + (d <= 3 ? " urgent" : "");
-  bar.innerHTML = `<span>🎁 Free days left: <b>${d}</b>. Premium from 10 USDT a month.</span><a class="btn btn-gold btn-sm" href="#/upgrade">Upgrade</a>`;
+function trialBar() {           // the old "Free days left" bar is gone for good (no free trial)
+  const bar = document.getElementById("trial-bar");
+  if (bar) bar.remove();
 }
-on("user", () => {
+let hadUser = !!session.user;
+on("user", (u) => {
   const { path } = parseHash();
   trialBar(path);
-  if (!!gateFor(path) !== gateShown) render();   // the account loaded after the first paint: show or remove the paywall
+  const first = !hadUser && !!u; hadUser = !!u;
+  if (first || !!gateFor(path) !== gateShown) render();   // the account loaded after the first paint: redraw (name, coins, paywall)
 });
 
 window.addEventListener("hashchange", render);
