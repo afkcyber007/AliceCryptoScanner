@@ -74,7 +74,9 @@ function drawShell(activeTab, path) {
   const p = plan();
   $("#side-nav").innerHTML = SIDE.map(([g, items]) => (g ? `<div class="side-group">${g}</div>` : "") + items.map(([id, href, label, ic, tier]) => {
     const on = path === href.slice(1) || (id === "chat" && path.startsWith("/chat")) || (id === activeTab && ["home", "scanner", "vip", "profile"].includes(id) && path.split("/").length <= 2 && path === "/" + id);
-    const lock = tier === "elite" && p !== "elite" ? `<span class="tag gold">Elite</span>` : "";
+    const need = href.startsWith("#") ? featureTier(href.slice(1)) : "";
+    const lock = (tier === "elite" || need === "elite") && p !== "elite" ? `<span class="tag gold">${p === "free" ? "🔒 " : ""}Elite</span>`
+      : need === "premium" && p === "free" ? `<span class="tag sky">🔒 Premium</span>` : "";
     return `<a href="${href}" class="${on ? "on" : ""}">${ic}<span>${label}</span>${lock}</a>`;
   }).join("")).join("");
   const u = session.user;
@@ -124,7 +126,7 @@ async function render() {
   const ctx = makeCtx(view, params, query, (o) => setTop({ back: !!r.opts.back, ...o }));
   current = ctx;
   trialBar(path);
-  if (gate) { view.innerHTML = gate; view.scrollTop = 0; window.scrollTo(0, 0); updateAd(); return; }
+  if (gate) { const f = featureOf(path); setTop({ title: f ? f[1] : "Alice", sub: f ? (f[2] === "elite" ? "👑 Elite feature" : "⭐ Premium feature") : "", back: !!r.opts.back }); view.innerHTML = gate; view.scrollTop = 0; window.scrollTo(0, 0); updateAd(); return; }
   try {
     const mod = await r.loader();
     if (ticket !== rendering) return;
@@ -138,35 +140,59 @@ async function render() {
   }
   updateAd();
 }
-/* ------------------------------------------------------------------ members only: Premium or Elite (no free trial) */
-const OPEN_ROUTES = /^\/(vip|upgrade|telegram|elite-pro|pay\/|payments|profile|edit-profile|password|delete|contact|install|notifications|language|login|signup|forgot|rewards|spin|exchanges)/;
+/* ------------------------------------------------------------------ free access + locked feature previews (no free trial)
+   Free accounts and visitors: Home, a limited scanner, VIP results and a few free tools. Every other feature stays
+   clickable and opens a preview of what it gives, locked until Premium or Elite. */
+const FREE_ROUTES = /^\/(home|scanner|tools|strength|hours|converter|exchanges|rewards|spin|vip|upgrade|telegram|elite-pro|pay|payments|profile|edit-profile|password|delete|contact|install|notifications|language|login|signup|forgot)(\/|$)/;
+const FEATURES = {
+  gold: ["🥇", "Gold deep analysis", "elite", "One clear verdict for gold (XAU/USD), refreshed through the day.", ["Live analog and digital meter: bullish, bearish or neutral", "Trend on every timeframe from 15M to the daily chart", "Trade plan with entry zone, stop loss and TP1 to TP3", "Key support and resistance levels", "Dollar (DXY), US yields, news and economic events in one view", "How gold moved after similar setups in the past"]],
+  btc: ["₿", "BTC deep analysis", "elite", "The full Bitcoin picture in one verdict.", ["Live analog and digital meter: bullish, bearish or neutral", "Trend on every timeframe from 15M to the daily chart", "Trade plan with entry zone, stop loss and TP1 to TP3", "Futures funding, open interest and whale activity", "US stocks, the dollar and news impact on Bitcoin", "Key support and resistance levels"]],
+  best: ["🏆", "Best Trades", "elite", "The strongest setups across every market, ranked for you.", ["Top setups in crypto, forex, gold, indices and stocks", "Live score from 0 to 100 for each setup", "Entry, stop loss and targets for every idea", "Filter by market and timeframe"]],
+  activity: ["🐋", "Whale radar", "elite", "See the big money before the move.", ["Large orders and whale trades as they happen", "Sudden pumps and dumps radar", "Unusual volume on any market", "One live feed for crypto and forex"]],
+  ai: ["🤖", "AI chart analyzer", "premium", "Ask Alice about any pair, or upload a chart screenshot.", ["Analyze any crypto, forex, gold or stock chart", "Upload a screenshot and get a clear read", "Trend, key levels and a trade idea in seconds", "Answers in your language"]],
+  fib: ["📐", "Fibonacci and levels", "premium", "Ready-made levels for any market.", ["Automatic Fibonacci retracements and extensions", "Daily, weekly and monthly pivot points", "Support and resistance on any timeframe"]],
+  funding: ["📊", "Funding and open interest", "premium", "Crypto futures positioning at a glance.", ["Funding rates for every crypto future", "Open interest changes", "See when longs or shorts are crowded"]],
+  risk: ["🧮", "Risk calculator pro", "premium", "Size every trade the professional way.", ["Position size from your risk percentage", "Lots, pip value and margin for forex and gold", "Liquidation price for crypto futures", "Risk to reward for every target"]],
+  journal: ["📔", "Trading journal", "premium", "Track your trades and find your edge.", ["Log every trade with notes", "Win rate, profit factor and best setups", "Clear monthly statistics", "Private to your account"]],
+  portfolio: ["💼", "Portfolio tracker", "premium", "Your holdings in one place.", ["Live value of your coins and assets", "Profit or loss for each position", "Total portfolio performance"]],
+  alerts: ["🔔", "Smart alerts", "premium", "Never miss a move.", ["Price, RSI, breakout and trend alerts", "Push notifications on your phone and browser", "Any market and any timeframe", "Alert history"]],
+  calendar: ["📅", "Economic calendar", "premium", "Know every market-moving event in advance.", ["Every high-impact event in your time zone", "Forecast, previous and actual numbers", "Expected impact on gold, forex and crypto"]],
+  news: ["📰", "Market news", "premium", "The headlines that move your markets.", ["Forex, gold and crypto news", "Short, clear summaries", "Market impact for each story"]],
+  academy: ["🎓", "Trading academy", "premium", "Learn trading step by step.", ["Full forex, crypto, gold and SMC course", "Lessons with charts and examples", "Learn at your own pace, in your language"]],
+  stories: ["📖", "Trader stories", "premium", "Real journeys of famous traders.", ["How the greats started and what they learned", "Lessons you can use in your own trading", "New stories added over time"]],
+  chat: ["💬", "Discussion rooms", "premium", "Talk markets with other members.", ["Live rooms for crypto, forex and gold", "Share ideas and charts", "Moderated and spam free"]],
+  m: ["📈", "Full market view", "premium", "Everything about one market on one screen.", ["Live chart with the score on every timeframe", "Trend, momentum, volume and key levels", "Add to your watchlist and set alerts", "Every market: crypto, forex, gold, indices and stocks"]],
+};
+FEATURES.lesson = FEATURES.academy; FEATURES.story = FEATURES.stories;
+const featureOf = (path) => FEATURES[(path.split("/")[1] || "").split("?")[0]];
+export const featureTier = (path) => (FREE_ROUTES.test(path) ? "" : (featureOf(path) || [, , "premium"])[2]);
 function access() {
   const u = session.user;
   if (!u) return session.loggedIn ? "loading" : "guest";
   if (plan() !== "free") return "paid";
   return "expired";              // no free trial: every free account (old or new) must choose Premium or Elite
 }
-const PERKS = ["Every market scored 0 to 100 on every timeframe", "VIP signal rooms: forex & gold and crypto futures",
-  "Gold and BTC deep analysis, AI chart analyzer and whale radar", "Alerts, news, calendar and all pro tools"];
 function gateFor(path) {
-  if (OPEN_ROUTES.test(path)) return "";
+  if (FREE_ROUTES.test(path)) return "";
   const a = access();
-  const perks = PERKS.map((x) => `<li>${icon.check || "✓"}<span>${esc(x)}</span></li>`).join("");
-  if (a === "guest") return `<div class="paywall"><div class="pw-emo">👑</div><h1>Alice is for members</h1>
-    <p class="muted">Log in, or create your account and choose a plan, to use the scanner, VIP signals, alerts, analysis and every pro tool.</p>
-    <ul class="pw-list">${perks}</ul>
-    <div class="btn-row" style="justify-content:center"><a class="btn btn-gold" href="#/signup">Create account</a><a class="btn btn-line" href="#/login">I have an account</a></div>
-    <p class="note">Premium 10 USDT a month (70 a year) · Elite 15 USDT a month (90 a year) · Elite Pro 35 USDT a month (250 a year, in Telegram).</p></div>`;
-  if (a === "expired") return `<div class="paywall"><div class="pw-emo">🔒</div><h1>Choose your plan</h1>
-    <p class="muted">Pick Premium or Elite to unlock Alice. Your account, watchlist and alerts are kept.</p>
-    <div class="pw-plans three">
-      <a class="pw-plan" href="#/upgrade?plan=premium"><b>⭐ Premium</b><span class="pw-price">10 USDT<small>/month</small></span><span class="pw-alt">or 70 USDT a year · save 42%</span><span class="btn btn-blue btn-sm">Get Premium</span></a>
-      <a class="pw-plan best" href="#/upgrade?plan=elite"><em>Best value</em><b>👑 Elite</b><span class="pw-price">15 USDT<small>/month</small></span><span class="pw-alt">or 90 USDT a year · save 50%</span><span class="btn btn-gold btn-sm">Get Elite</span></a>
-      <a class="pw-plan pro" href="#/upgrade" data-elitepro><b>💎 Elite Pro</b><span class="pw-price">35 USDT<small>/month</small></span><span class="pw-alt">or 250 USDT a year · Elite + VIP signals in Telegram</span><span class="btn btn-tgblue btn-sm">Get it in Telegram</span></a>
-    </div>
-    <ul class="pw-list">${perks}</ul>
-    <p class="note">Pay with USDT or Bitcoin on the website, or Google Play in the Android app. Or <a href="#/rewards">earn Premium with coins</a>.</p></div>`;
-  return "";
+  if (a !== "guest" && a !== "expired") return "";
+  const [emo, title, tier, desc, items] = featureOf(path) || ["🔒", "Members feature", "premium", "This part of Alice is for members.", ["Every market scored 0 to 100 on every timeframe", "Alerts, news, calendar and all pro tools"]];
+  const elite = tier === "elite";
+  const perks = items.map((x) => `<li>${icon.check || "✓"}<span>${esc(x)}</span></li>`).join("");
+  const peek = Array.from({ length: 4 }, (_, k) => `<div class="lf-row"><span></span><span></span><b>${[72, 38, 64, 81][k]}</b></div>`).join("");
+  const buy = elite
+    ? `<a class="btn btn-gold" href="#/upgrade?plan=elite">Get Elite · 15 USDT a month</a><a class="btn btn-line" href="#/upgrade">See all plans</a>`
+    : `<a class="btn btn-blue" href="#/upgrade?plan=premium">Get Premium · 10 USDT a month</a><a class="btn btn-gold" href="#/upgrade?plan=elite">Get Elite · 15 USDT</a>`;
+  return `<div class="paywall lockfeat">
+    <div class="lf-emo">${emo}<i>🔒</i></div>
+    <span class="tag ${elite ? "gold" : "sky"}">${elite ? "👑 Elite feature" : "⭐ Premium feature"}</span>
+    <h1>${esc(title)}</h1><p class="muted">${esc(desc)}</p>
+    <div class="lf-peek" aria-hidden="true"><div class="lf-blur">${peek}</div><div class="lf-lock">🔒 Unlocks with ${elite ? "Elite" : "Premium or Elite"}</div></div>
+    <h2 class="lf-sub">What you get</h2><ul class="pw-list">${perks}</ul>
+    ${a === "guest" ? `<p class="note">Create your account first, then choose your plan.</p><div class="btn-row" style="justify-content:center"><a class="btn btn-gold" href="#/signup">Create account</a><a class="btn btn-line" href="#/login">I have an account</a></div>` : ""}
+    <div class="btn-row" style="justify-content:center">${buy}</div>
+    <p class="note">${elite ? "Elite includes everything in Premium plus VIP signal rooms, Best Trades, whale radar and Gold & BTC deep analysis." : "Premium unlocks every market, timeframe and pro tool. Elite adds VIP signal rooms and deep analysis."} Pay with USDT or Bitcoin, or Google Play in the Android app.</p>
+    <p class="note"><a href="#/home">← Back to Home</a> · <a href="#/scanner">Free scanner</a></p></div>`;
 }
 function trialBar() {           // the old "Free days left" bar is gone for good (no free trial)
   const bar = document.getElementById("trial-bar");

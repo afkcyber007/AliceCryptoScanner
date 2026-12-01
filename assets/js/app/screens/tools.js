@@ -3,8 +3,8 @@ import { A, html, plan, icon } from "../core.js";
 
 const GROUPS = [
   ["Earn", [
-    ["🎡", "Spin, play and earn Premium free", "Spin daily and collect coins", "#/spin"],
-    ["🤝", "Rewards and referral", "Invite friends and convert coins", "#/rewards"],
+    ["🎡", "Spin, play and earn Premium free", "Spin daily and collect coins", "#/spin", "free"],
+    ["🤝", "Rewards and referral", "Invite friends and convert coins", "#/rewards", "free"],
   ]],
   ["Elite insights", [
     ["👑", "VIP signal rooms", "Forex & gold · crypto futures", "#/vip", "elite"],
@@ -16,8 +16,8 @@ const GROUPS = [
   ["Analysis", [
     ["🤖", "AI chart analyzer", "Analyze any pair or upload a chart", "#/ai"],
     ["📐", "Fibonacci and levels", "Fibonacci, pivots and support and resistance", "#/fib"],
-    ["💪", "Currency strength", "Strength and forex market hours", "#/strength"],
-    ["⏰", "Crypto peak hours", "High, medium and low volume hours", "#/hours"],
+    ["💪", "Currency strength", "Strength and forex market hours", "#/strength", "free"],
+    ["⏰", "Crypto peak hours", "High, medium and low volume hours", "#/hours", "free"],
     ["📊", "Funding and open interest", "Crypto futures positioning", "#/funding", "premium"],
   ]],
   ["Trade planning", [
@@ -31,17 +31,17 @@ const GROUPS = [
     ["📰", "Market news", "Forex, gold and crypto headlines", "#/news"],
     ["🎓", "Trading academy", "Forex, crypto, gold and SMC course", "#/academy"],
     ["📖", "Trader stories", "Real journeys of famous traders", "#/stories", "premium"],
-    ["🏦", "Best exchange and brokers", "Bonuses and free Premium or Elite", "#/exchanges"],
-    ["💱", "Currency converter", "160+ currencies, crypto and gold", "#/converter"],
+    ["🏦", "Best exchange and brokers", "Bonuses and free Premium or Elite", "#/exchanges", "free"],
+    ["💱", "Currency converter", "160+ currencies, crypto and gold", "#/converter", "free"],
   ]],
 ];
 
 export default async function tools(ctx) {
   ctx.top({ title: "Tools", sub: "Your trading toolkit" });
   const p = plan();
-  const hero = p === "elite" ? "" : html`<a class="banner upgrade pro-strip" href="#/upgrade?plan=${p === "free" ? "premium" : "elite"}"><span class="emo">🔓</span><span><b>${p === "free" ? "Unlock every Pro tool" : "Go Elite for the full toolkit"}</b><span class="muted">${p === "free" ? "Premium removes full-screen ads and opens every market, timeframe and the full academy." : "VIP signal rooms, Best Trades, whale radar, gold and BTC deep analysis."}</span></span><span class="btn btn-gold btn-sm">Upgrade</span></a>`;
+  const hero = p === "elite" ? "" : html`<a class="banner upgrade pro-strip" href="#/upgrade?plan=${p === "free" ? "premium" : "elite"}"><span class="emo">🔓</span><span><b>${p === "free" ? "Unlock every Pro tool" : "Go Elite for the full toolkit"}</b><span class="muted">${p === "free" ? "Tap any tool to see what it does. Premium unlocks every market, timeframe and pro tool." : "VIP signal rooms, Best Trades, whale radar, gold and BTC deep analysis."}</span></span><span class="btn btn-gold btn-sm">Upgrade</span></a>`;
   ctx.render(html`${hero}${GROUPS.map(([g, items]) => html`<section class="panel"><div class="panel-head"><h2>${g}</h2></div><div class="list">
-    ${items.map(([emo, name, desc, href, tier]) => {
+    ${items.map(([emo, name, desc, href, tier = "premium"]) => {
       const locked = (tier === "elite" && p !== "elite") || (tier === "premium" && p === "free");
       return html`<a class="li${locked ? " is-locked" : ""}" href="${href}"><span class="with-ic"><span class="lead-ic">${emo}${locked ? html`<i class="mini-lock">${icon.lock}</i>` : ""}</span><span><span class="t">${name}</span><span class="s">${desc}</span></span></span>
       <span class="r">${tier === "elite" ? html`<span class="tag ${locked ? "gold" : "bull"}">${locked ? "🔒 Elite" : "👑 Elite"}</span>` : tier === "premium" ? html`<span class="tag ${locked ? "sky" : "bull"}">${locked ? "🔒 Premium" : "⭐ Premium"}</span>` : html`<span class="tag free">Free</span>`}</span></a>`;

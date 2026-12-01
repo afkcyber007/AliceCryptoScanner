@@ -45,8 +45,8 @@ export default async function home(ctx) {
         <a class="tile violet" href="#/strength"><span class="emo">⏰</span><b>Market hours</b><span>Sessions and currency strength</span></a>
       </div>
 
-      <a class="banner gold" href="#/gold"><span class="emo">🥇</span><span><b>Gold deep analysis</b><span>Dollar, yields, events and news in one verdict. Elite.</span></span><span aria-hidden="true">${icon.chev}</span></a>
-      <a class="banner btc" href="#/btc"><span class="emo">₿</span><span><b>BTC deep analysis</b><span>Stocks, dollar, futures, whales and news. Elite.</span></span><span aria-hidden="true">${icon.chev}</span></a>
+      <a class="banner gold" href="#/gold"><span class="emo">🥇</span><span><b>Gold deep analysis</b><span>Dollar, yields, events and news in one verdict.</span></span>${plan() === "elite" ? "" : html`<span class="tag gold">🔒 Elite</span>`}<span aria-hidden="true">${icon.chev}</span></a>
+      <a class="banner btc" href="#/btc"><span class="emo">₿</span><span><b>BTC deep analysis</b><span>Stocks, dollar, futures, whales and news.</span></span>${plan() === "elite" ? "" : html`<span class="tag gold">🔒 Elite</span>`}<span aria-hidden="true">${icon.chev}</span></a>
       <a class="banner spin" href="#/spin"><span class="emo">🎡</span><span><b>Spin and earn Premium free</b><span>Spin daily and invite friends. Coins turn into Premium and Elite.</span></span><span aria-hidden="true">${icon.chev}</span></a>
       <a class="banner channel" href="${A.channel || "https://t.me/AliceCryptoPro_Official"}" target="_blank" rel="noopener"><span class="emo">📣</span><span><b>Free daily analysis on Telegram</b><span>Gold, BTC and forex outlook every day from the Alice team.</span></span><span class="btn btn-sm btn-tg">Join</span></a>
       <a class="banner exch" href="#/exchanges"><span class="emo">🏦</span><span><b>Best exchanges and brokers</b><span>Sign-up bonuses, low fees, and free Premium or Elite when you join with our link.</span></span><span aria-hidden="true">${icon.chev}</span></a>

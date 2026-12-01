@@ -35,6 +35,7 @@ export default async function scanner(ctx) {
           : market === "watch" && !watchlist().length ? html`<div class="empty"><b>Your watchlist is empty</b>Open any instrument and tap ☆ to follow it here.</div>`
           : html`<div class="empty"><b>No matches</b>Nothing matches this filter on ${tf.toUpperCase()}. Try another signal or timeframe.</div>`}
         ${market === "watch" ? html`<p class="note" style="margin:10px 0 0">${watchlist().length} / ${WATCH_LIMIT()} in your watchlist.${isPaid() ? "" : html` <a href="#/upgrade?plan=premium">Premium allows 200</a>`}</p>` : ""}
+        ${data && data.free_limit ? html`<p class="note" style="margin:10px 0 0">🆓 Free scanner: the 10 strongest markets on 1H, 4H and 1D. Tap any market or timeframe marked 🔒 to see what Premium adds.</p>` : ""}
         ${data && data.locked ? html`<a class="banner upgrade" style="margin-top:12px" href="#/upgrade"><span class="emo">🔓</span><span><b>${data.locked} more markets are waiting</b><span class="muted">${market === "crypto" ? "Premium scans the top half of all crypto pairs, Elite scans every pair." : "Premium unlocks every forex pair, gold, oil, indices and US stocks."}</span></span><span class="btn btn-gold btn-sm">Unlock</span></a>` : ""}
       </div>
       <p class="note">Scores combine trend, momentum, volume, structure, breakouts and the higher timeframe. 65 and above lean bullish, 35 and below bearish. Not financial advice.</p>`);
