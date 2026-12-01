@@ -57,7 +57,7 @@ async function elitePro() {
   const { loadConfig } = await import("./core.js");
   const p = proInfo(await loadConfig().catch(() => ({})));
   const s = show(`<div class="pop-center"><div class="pop-emo">💎</div><h2>New for Elite members: Elite Pro</h2>
-    <p class="muted">Get every VIP signal and every target hit (TP1, TP2, TP3…) straight to your Telegram the second it's published. Choose Forex & Gold, Crypto Scalping or Crypto Futures, and switch alerts on or off any time.</p>
+    <p class="muted">Get every VIP signal and every target hit (TP1, TP2, TP3…) straight to your Telegram the second it's published. Choose Forex & Gold, Crypto Futures or both, and switch alerts on or off any time.</p>
     <p><b>${p.monthly} USDT a month</b> · ${p.yearly} USDT a year (save ${p.save}%)</p>
     <div class="btn-row" style="justify-content:center"><button type="button" class="btn btn-tgblue" data-elitepro>${icon.telegram} Get Elite Pro in Telegram</button><a class="btn btn-line" href="#/elite-pro">Learn more</a></div></div>`, "Elite Pro");
   if (s) { store.set("proPopAt", Date.now()); s.el.querySelector("[data-elitepro]").addEventListener("click", () => setTimeout(() => s.close(), 50)); }

@@ -1,6 +1,6 @@
 /* Market tools: Fibonacci and levels, currency strength with forex sessions, crypto peak hours, funding and the converter. */
 import { html, raw, api, cached, plan, isPaid, go, qs, price, num, pct, upDown, ago, dateTime, skeleton, errorBox, gate, store, compact } from "../core.js";
-import { MARKETS, detailHref } from "../components.js";
+import { MARKETS, detailHref, currencyDials } from "../components.js";
 
 /* ------------------------------------------------------------------ Fibonacci and levels */
 export async function fib(ctx) {
@@ -82,7 +82,8 @@ export async function strength(ctx) {
       <div class="tabs small" role="group" aria-label="Timeframe">${["1h", "4h", "1d"].map((t) => html`<button type="button" data-tf="${t}" aria-pressed="${t === tf}">${t.toUpperCase()}</button>`)}</div></div>
       ${err ? errorBox(err) : !d ? skeleton(8, 30) : html`
         ${d.idea && d.idea.pair ? html`<a class="banner upgrade" href="${detailHref("forex", d.idea.pair, tf)}" style="margin-bottom:14px"><span class="emo">💡</span><span><b>${d.idea.pair}: ${d.idea.bias}</b><span class="muted">${d.idea.text}</span></span><span class="tag ${/BUY/i.test(d.idea.bias) ? "bull" : "bear"}">${d.idea.bias}</span></a>` : ""}
-        <div class="bars">${(d.rows || []).map((r) => { const v = r.strength * 10; const c = v >= 60 ? "var(--bull)" : v <= 40 ? "var(--bear)" : "var(--gold)";
+        ${currencyDials(d.rows, { size: 124 })}
+        <div class="bars" style="margin-top:16px">${(d.rows || []).map((r) => { const v = r.strength * 10; const c = v >= 60 ? "var(--bull)" : v <= 40 ? "var(--bear)" : "var(--gold)";
           return html`<div class="bar"><span><b>${r.currency}</b> <span class="${upDown(r.change_pct)} small">${pct(r.change_pct)}</span></span><span class="meter"><i style="width:${Math.max(3, v)}%;background:${c}"></i></span><b>${num(r.strength, 1)}</b></div>`; })}</div>
         <p class="note" style="margin:12px 0 0">Strength from 0 to 10 measured against all other majors over ${tf.toUpperCase()}. Pair the strongest with the weakest for cleaner trends. Updated ${ago(d.updated_at)}.</p>`}
     </section>`);

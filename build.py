@@ -491,14 +491,14 @@ DEFAULT_PLANS = [
         "Unlimited market analysis", "AI chart analyzer, 15 a day", "AI economic-calendar impact",
         "Full trading academy including the Pro module", "40 alerts including breakout, volume and trend"]},
     {"id": "elite", "label": "Elite", "monthly": 15, "yearly": 90, "features": [
-        "Everything in Premium", "VIP signal rooms: forex & gold, crypto scalping and crypto futures, with alerts",
+        "Everything in Premium", "VIP signal rooms: forex & gold and crypto futures, with alerts",
         "Every crypto pair in the scanner", "Gold and BTC deep analysis with trade plans",
         "Whale and unusual activity radar with alerts", "Best Trades: the top setups in every market",
         "Unlimited alerts", "AI chart analyzer, 50 a day", "Priority support"]},
 ]
 ELITE_PRO = {"monthly": 35, "yearly": 250, "features": [
     "Everything in Elite on the app, web app and website", "Every VIP signal sent to your Telegram instantly",
-    "Target-hit alerts: TP1, TP2, TP3 and stop to entry", "Choose Forex & Gold, Crypto Scalping or Crypto Futures",
+    "Target-hit alerts: TP1, TP2, TP3 and stop to entry", "Choose Forex & Gold, Crypto Futures or both",
     "Turn Telegram alerts on or off any time", "Bought and managed in our Telegram bot"]}
 FREE_FEATURES = ["Scanner on the 1H, 4H and 1D timeframes", "Top 40 crypto pairs and the major forex pairs",
                  "3 detailed market analyses a day", "4 price and RSI alerts", "Risk, Fibonacci and market-hours tools",
@@ -611,7 +611,7 @@ COMPARE = [  # feature, free, premium, elite   ("✓" = included, "🔒" = locke
     ("Crypto pairs", "Top 40", "Top 50%", "Every pair"),
     ("Forex, gold, oil, indices, US stocks", "Major pairs", "✓", "✓"),
     ("Best Trades", "🔒", "🔒", "✓"),
-    ("VIP signal rooms (forex, crypto scalping, crypto futures)", "🔒", "🔒", "✓"),
+    ("VIP signal rooms (forex & gold, crypto futures)", "🔒", "🔒", "✓"),
     ("Gold and BTC deep analysis", "🔒", "🔒", "✓"),
     ("Whale and unusual activity radar", "Preview", "Preview", "✓ + alerts"),
     ("Market analysis", "3 a day", "Unlimited", "Unlimited"),
@@ -941,8 +941,6 @@ def robot_box_html(app: str = "", compact: bool = False) -> str:
 VIP_FEEDS = [
     ("forex", "forex-signals", "💹", "Forex & Gold VIP Signals",
      "5–7 forex, gold, silver and index entries a day plus gold scalps in London and New York, each with entry, stop loss and three targets.", "fx"),
-    ("crypto_scalp", "crypto-scalping-signals", "⚡", "Crypto Scalping Signals",
-     "Fast entries on the Binance spot pairs and perpetuals that are moving right now, with three targets and a clear stop.", "cr"),
     ("crypto_futures", "crypto-futures-signals", "🏦", "Crypto Futures Signals",
      "Long and short entries on the most liquid USDT-M perpetuals. Five targets, stop to break-even after TP2.", "cr"),
 ]
@@ -958,7 +956,7 @@ def vip_cards_html(app: str = "", heading: bool = True) -> str:
 </article>''' for fid, slug, emo, title, desc, cls in VIP_FEEDS)
     head = ('''<div class="section-head center"><span class="eyebrow">[[VIP signal rooms]]</span>
   <h2>[[Forex, gold and crypto signals with live alerts]]</h2>
-  <p>[[Three signal engines run 24/7 on our server. Every signal is tracked to its targets and stop on real candles, so the results you see are real. Elite members get every entry the moment it is published.]]</p></div>'''
+  <p>[[Our signal engines run 24/7 on our server. Every signal is tracked to its targets and stop on real candles, so the results you see are real. Elite members get every entry the moment it is published.]]</p></div>'''
             if heading else "")
     return f'''{head}<div class="vip-rooms-grid" data-vip-results>{cards}</div>'''
 
@@ -971,12 +969,29 @@ def meter_section_html(app: str = "") -> str:
 <div class="mood-meter" id="mood-meter" data-app="{app}"><p class="muted center">[[Loading the market mood…]]</p></div>'''
 
 
+# Retired pages: a tiny redirect page (noindex, canonical to the new page) so old links and Google results still work.
+RETIRED_PAGES = {"crypto-scalping-signals/": "crypto-futures-signals/"}
+
+
+def write_redirects() -> None:
+    for old, new in RETIRED_PAGES.items():
+        target = url(new)
+        d = OUT / old
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "index.html").write_text(
+            f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved</title>'
+            f'<meta name="robots" content="noindex,follow"><link rel="canonical" href="{target}">'
+            f'<meta http-equiv="refresh" content="0; url={target}"></head><body>'
+            f'<p>This page has moved to <a href="{target}">{target}</a>.</p>'
+            f'<script>location.replace({json.dumps(target)})</script></body></html>', encoding="utf-8")
+
+
 def build_vip_pages(arts: list[dict]) -> None:
     app = f"{BASE}app/"
     hub = [("Home", ""), ("VIP signals", "vip-signals/")]
     guides = "".join(post_card(a) for a in arts if a["category"] in ("strategy", "crypto", "forex", "gold"))[:0]
     for src, path in (("index", "vip-signals/"), ("forex-signals", "forex-signals/"),
-                      ("crypto-scalping-signals", "crypto-scalping-signals/"), ("crypto-futures-signals", "crypto-futures-signals/")):
+                      ("crypto-futures-signals", "crypto-futures-signals/")):
         meta, text = front_matter(read(CONTENT / "vip" / f"{src}.md"))
         main_md, faq = split_faq(text)
         body_html, _ = md_to_html(main_md)
@@ -1061,7 +1076,7 @@ def build_special(arts: list[dict]) -> None:
         ("Is there a free plan?", "The app's scanner, signals and tools are for Premium and Elite members. The guides, news and calculators on this website stay free for everyone, and you can see the live VIP results before you join. Premium costs 10 USDT a month or 70 a year, Elite 15 USDT a month or 90 a year."),
         ("Do I need a separate plan for the app and the website?", "No. One plan works everywhere: website, Android and iPhone. Just log in with the same email."),
         ("Can I earn Premium for free?", "Yes. Spin the wheel and invite friends to collect coins. 5,000 coins convert into one month of Premium and 10,000 coins into one month of Elite."),
-        ("What is Elite Pro?", "Elite Pro is Elite plus every VIP signal and every target hit sent straight to your Telegram the moment it is published. You choose the rooms (Forex & Gold, Crypto Scalping, Crypto Futures) and can switch the alerts on or off at any time. It costs 35 USDT a month or 250 USDT a year and is bought in our Telegram bot. Your Alice account gets Elite automatically."),
+        ("What is Elite Pro?", "Elite Pro is Elite plus every VIP signal and every target hit sent straight to your Telegram the moment it is published. You choose the rooms (Forex & Gold, Crypto Futures) and can switch the alerts on or off at any time. It costs 35 USDT a month or 250 USDT a year and is bought in our Telegram bot. Your Alice account gets Elite automatically."),
         ("Can I get a refund?", "Crypto payments cannot be reversed on the blockchain, so please check the live results and the free tools on this website before you buy. If something goes wrong with your plan, contact support on Telegram and we will help."),
     ]
     body = f'''<div class="wrap"><header class="page-head">{crumbs_html(crumbs)}<h1>Plans and pricing</h1>
@@ -1240,7 +1255,7 @@ def tg_cta(kind: str) -> str:
         "buy": ("fx", SITE.get("forex_support", ""), "Buy the Alice trading robot", "Message our forex team on Telegram for the price, setup help and a VPS guide.", "Buy on Telegram"),
         "fxvip": ("fx", SITE.get("forex_support", ""), "Forex VIP signals on Telegram", "Get VIP forex and gold entries and exits, or buy the trading robot. Message our forex support team.", "Get Forex VIP"),
         "vip": ("cr", SITE.get("crypto_support", ""), "Crypto VIP signals on Telegram", "Get VIP crypto entries and exits and join the VIP room. Message our crypto support team.", "Get Crypto VIP"),
-        "pro": ("", SITE.get("telegram_bot", "") + "?start=elitepro", "💎 Elite Pro: every VIP signal in your Telegram", "New VIP entries and every target hit (TP1, TP2, TP3) sent to your Telegram the second they're published. Forex & Gold, Crypto Scalping, Crypto Futures. 35 USDT a month.", "Get Elite Pro"),
+        "pro": ("", SITE.get("telegram_bot", "") + "?start=elitepro", "💎 Elite Pro: every VIP signal in your Telegram", "New VIP entries and every target hit (TP1, TP2, TP3) sent to your Telegram the second they're published. Forex & Gold, Crypto Futures. 35 USDT a month.", "Get Elite Pro"),
         "bot": ("", SITE.get("telegram_bot", ""), "AliceCryptoScanner Bot", "Every Alice tool in one Telegram menu, plus high-impact market news as it happens.", "Open the bot"),
     }
     if kind == "join":   # mixed pages: both free signal groups side by side
@@ -1270,7 +1285,7 @@ TOOL_CTAS = {
     "ai": ("Try the AI chart analyzer", "Upload a chart or pick a pair: trend, key levels and a trade idea in seconds.", "Free 1 a day", "#/ai"),
     "smc": ("See smart money concepts on the chart", "Order blocks, fair value gaps, liquidity and break of structure drawn on every chart.", "Premium", "#/scanner"),
     "signals": ("Best Trades: our ready-made setups", "The strongest setups in crypto, forex and gold with entry, stop loss and two targets.", "Elite", "#/best"),
-    "vip": ("Open the VIP signal rooms", "Forex & Gold, Crypto Scalping and Crypto Futures signals with entry, stop loss and up to five targets. Every result tracked.", "Elite", "#/vip"),
+    "vip": ("Open the VIP signal rooms", "Forex & Gold and Crypto Futures signals with entry, stop loss and up to five targets. Every result tracked.", "Elite", "#/vip"),
     "meter": ("Check the market mood meter", "One needle for every market: strong bullish to strong bearish, with the strongest pairs listed.", "Free", "#/home"),
     "futures": ("Futures tools in one place", "Liquidation price, funding rates, open interest and the whale radar.", "Premium", "#/funding"),
 }
@@ -1330,6 +1345,7 @@ def build_strength_and_exchanges() -> None:
     <div class="csm-head"><h2>Currency strength now</h2><div class="chips" role="group" aria-label="Timeframe">
       <button class="chip" type="button" data-csm-tf="1h" aria-pressed="true">1H</button><button class="chip" type="button" data-csm-tf="4h" aria-pressed="false">4H</button><button class="chip" type="button" data-csm-tf="1d" aria-pressed="false">1D</button></div></div>
     <a class="csm-idea" id="csm-idea" hidden></a>
+    <div class="cur-dials" id="csm-dials" aria-label="Currency strength needles"></div>
     <div class="csm-bars" id="csm-bars"><div class="news-skel" style="min-height:280px"></div></div>
     <p class="note" id="csm-note">Strength from 0 to 10 against the other seven majors. Live from the Alice server, updated every minute.</p>
   </section>
@@ -1728,9 +1744,8 @@ def build_ai_files(arts: list[dict]) -> None:
              f"- [Home]({url('')}): what Alice does, plans and download",
              f"- [Web app]({url('app/')}): the scanner in the browser, free sign-up",
              f"- [Pricing]({url('pricing/')}): Premium (10 USDT/month), Elite (15 USDT/month) and Elite Pro (35 USDT/month, VIP signals in Telegram) compared",
-             f"- [VIP trading signals]({url('vip-signals/')}): forex & gold, crypto scalping and crypto futures signal rooms with alerts and a tracked record",
+             f"- [VIP trading signals]({url('vip-signals/')}): forex & gold and crypto futures signal rooms with alerts and a tracked record",
              f"- [Forex & gold VIP signals]({url('forex-signals/')}): 5-7 forex, gold and index entries a day with entry, stop loss and three targets",
-             f"- [Crypto scalping signals]({url('crypto-scalping-signals/')}): fast entries on the Binance coins that are moving now, spot and perps",
              f"- [Crypto futures signals]({url('crypto-futures-signals/')}): USDT-M perpetual entries with five targets",
              f"- [Automatic trading robots (EA)]({url('trading-robots/')}): forex, gold and crypto robots for MT4 and MT5 with daily live results and client reviews",
              f"- [Forex automatic trading robot / EA]({url('trading-robots/forex-ea/')}): EUR/USD EA with the full MT4 backtest report",
@@ -1800,6 +1815,7 @@ def main() -> None:
     build_strength_and_exchanges()
     build_robots(arts)
     build_vip_pages(arts)
+    write_redirects()
     build_bot_menu()
     build_app()
     build_meta()

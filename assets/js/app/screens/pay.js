@@ -140,7 +140,7 @@ export async function elitePro(ctx) {
         <li>Tap <b>Get Elite Pro in Telegram</b>. Our bot opens and connects your Alice account.</li>
         <li>Choose 1 month or 1 year and pay with USDT (TRC20 / BEP20) or Bitcoin.</li>
         <li>Send the screenshot and TxID in the bot. Our team checks it, usually within a few hours.</li>
-        <li>Choose your rooms: Forex & Gold, Crypto Scalping, Crypto Futures. Every signal and target hit arrives in Telegram.</li>
+        <li>Choose your rooms: Forex & Gold, Crypto Futures, or both. Every signal and target hit arrives in Telegram.</li>
       </ol></section>
     <a class="banner upgrade" href="#/vip"><span class="emo">👑</span><span><b>See the VIP rooms and their results</b><span class="muted">Every target hit counts: TP1, TP2, TP3…</span></span>${icon.chev}</a>`);
 }

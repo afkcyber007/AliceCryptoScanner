@@ -1,16 +1,15 @@
 ---
 title: VIP Trading Signals: Forex, Gold & Crypto Signals with Alerts
-description: Alice VIP signal rooms: forex & gold signals, crypto scalping and crypto futures signals with entry, stop loss and targets, live alerts and a real tracked track record.
+description: Alice VIP signal rooms: forex & gold signals and crypto futures signals with entry, stop loss and up to five targets, live alerts and a real tracked track record.
 h1: VIP Trading Signals for Forex, Gold and Crypto
-intro: Three signal engines run 24/7 on our server and publish entries with stop loss and targets the moment a top setup appears. Every result is tracked on real candles.
-keywords: trading signals, forex signals, gold signals, crypto signals, vip signals, crypto futures signals, scalping signals, telegram signals
+intro: Our signal engines run 24/7 on our server and publish entries with stop loss and targets the moment a top setup appears. Every result is tracked on real candles.
+keywords: trading signals, forex signals, gold signals, crypto signals, vip signals, crypto futures signals, gold signals telegram, telegram signals
 ---
 ## What are the Alice VIP signal rooms?
 
 The **Alice VIP signal rooms** are live trading-signal feeds inside the Alice app. Each room is run by its own private engine, built and tested by our trading team over years of live trading:
 
 - **[Forex & Gold VIP Signals](site:forex-signals/)** — 5 to 7 entries a day on the major and cross pairs, gold, silver and US indices, plus fast gold scalps in the London and New York sessions.
-- **[Crypto Scalping Signals](site:crypto-scalping-signals/)** — fast entries on the Binance spot pairs and perpetuals that are moving right now.
 - **[Crypto Futures Signals](site:crypto-futures-signals/)** — USDT-M perpetual long and short entries with five take-profit targets.
 
 Every signal comes with an **entry, a stop loss and several take-profit targets**, and a one-tap copy button. Turn on alerts and you get a notification on your phone and in your browser the moment a signal is published or a target is hit.

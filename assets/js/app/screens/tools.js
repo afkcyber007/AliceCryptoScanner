@@ -7,7 +7,7 @@ const GROUPS = [
     ["🤝", "Rewards and referral", "Invite friends and convert coins", "#/rewards"],
   ]],
   ["Elite insights", [
-    ["👑", "VIP signal rooms", "Forex & gold · crypto scalping · crypto futures", "#/vip", "elite"],
+    ["👑", "VIP signal rooms", "Forex & gold · crypto futures", "#/vip", "elite"],
     ["🏆", "Best Trades", "Top setups in every market", "#/best", "elite"],
     ["🐋", "Whale and unusual activity", "Big orders, pumps and dumps radar", "#/activity", "elite"],
     ["🥇", "Gold deep analysis", "Verdict, meter and trade plan", "#/gold", "elite"],

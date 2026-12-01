@@ -624,3 +624,16 @@ body.in-app .fab-support .fab-ic { display: grid; }
 .pw-plan.pro { border-color: #229ED9; box-shadow: 0 0 0 1px #229ED9 inset; }
 @media (max-width: 640px) { .pw-plans.three { grid-template-columns: 1fr; } }
 .banner.pro-banner { width: 100%; text-align: left; border: 1px solid rgba(34,158,217,.5); background: linear-gradient(120deg, rgba(34,158,217,.18), rgba(245,185,65,.08)); color: var(--text); cursor: pointer; font: inherit; }
+/* DXY needle + currency strength dials */
+.dxy-row { display: flex; align-items: center; gap: 16px; margin: 14px 0 4px; padding: 12px 14px; border-radius: 14px; background: var(--s2); color: var(--text); text-decoration: none; border: 1px solid var(--line-soft); }
+.dxy-row:hover { border-color: var(--gold); }
+.dxy-row .gauge { flex: 0 0 auto; }
+.dxy-txt { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.dxy-txt b { font-size: 16px; }
+.cur-dials { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px 8px; }
+.cur-dial { display: flex; flex-direction: column; align-items: center; padding: 6px 2px 8px; border-radius: 12px; background: var(--s2); }
+.cur-dial .gauge { margin: 0 auto; }
+.cur-dial .gauge-l { font-weight: 700; }
+@media (max-width: 520px) { .dxy-row { flex-direction: column; text-align: center; } .cur-dials { grid-template-columns: repeat(4, 1fr); } .cur-dial .gauge { width: 84px !important; } }
+.dxy-row .gauge { margin: 0 !important; flex: 0 0 auto; }
+.dxy-txt { flex: 1 1 auto; min-width: 0; }

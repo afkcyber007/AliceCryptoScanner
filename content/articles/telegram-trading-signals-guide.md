@@ -46,7 +46,7 @@ Free channels are a good way to learn how a team trades. VIP services usually ad
 
 ## Getting VIP signals in Telegram with Alice
 
-With **Elite Pro**, every VIP signal from the Alice rooms (Forex & Gold, Crypto Scalping, Crypto Futures) is sent to your Telegram the second it is published, together with every target hit. You choose the rooms in the bot and switch the alerts on or off whenever you like. Your Alice account gets Elite in the app and on the website at the same time.
+With **Elite Pro**, every VIP signal from the Alice rooms (Forex & Gold and Crypto Futures) is sent to your Telegram the second it is published, together with every target hit. You choose the rooms in the bot and switch the alerts on or off whenever you like. Your Alice account gets Elite in the app and on the website at the same time.
 
 [[tg:pro]]
 

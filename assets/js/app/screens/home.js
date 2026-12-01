@@ -1,7 +1,7 @@
 /* Home: prices, offers, discussion rooms, shortcuts, market pulse, top setups, events and heatmap. */
 import { A, html, raw, api, cached, session, plan, isPaid, price, pct, upDown, toMs, dateTime, icon, skeleton, errorBox, loadConfig, ago } from "../core.js";
 import { lang } from "../i18n.js";
-import { MARKETS, setupRow, quoteCard, detailHref, meterPanel } from "../components.js";
+import { MARKETS, setupRow, quoteCard, detailHref, meterPanel, currencyPanel } from "../components.js";
 
 export default async function home(ctx) {
   const u = session.user;
@@ -26,8 +26,9 @@ export default async function home(ctx) {
       <div class="row-scroll">${ov ? (ov.quotes || []).map(quoteCard) : raw('<div class="skel" style="height:78px;width:100%"></div>')}</div>
 
       ${meterPanel(meter, meterGroup)}
+      ${meter ? currencyPanel(meter.currencies) : ""}
 
-      <a class="banner vip" href="#/vip"><span class="emo">👑</span><span><b>VIP Signal Rooms</b><span>Forex & gold, crypto scalping and crypto futures signals with live alerts.${p === "elite" ? "" : " Elite members only · see the live results."}</span></span><span aria-hidden="true">${icon.chev}</span></a>
+      <a class="banner vip" href="#/vip"><span class="emo">👑</span><span><b>VIP Signal Rooms</b><span>Forex & gold and crypto futures signals with live alerts.${p === "elite" ? "" : " Elite members only · see the live results."}</span></span><span aria-hidden="true">${icon.chev}</span></a>
 
       <section>
         <div class="panel-head" style="margin-bottom:10px"><h2 style="font-size:18px;color:var(--gold)">Market discussion rooms</h2><span class="note">Join traders live</span></div>

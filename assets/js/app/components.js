@@ -29,7 +29,7 @@ export function offerBox(o) {
     ${o.text ? html`<p>${o.text}</p>` : ""}
     ${rows.length ? html`<div class="prices">${rows}</div>` : ""}
     <div class="offer-foot"><span class="ends" data-ends="${toMs(o.ends_at) || ""}">${o.ends_at ? "Ends in " + untilText(o.ends_at) : ""}</span>
-      <a class="btn btn-sm" href="${o.support_url || "https://t.me/AliceSupportTeam"}" target="_blank" rel="noopener">${o.button || "Claim now"}</a></div>
+      <a class="btn btn-sm" href="${o.pay_url || "#/pay/" + (o.plan === "premium" ? "premium" : "elite") + "/" + (o.periods === "yearly" ? "yearly" : "monthly")}">${o.button || "Claim now"}</a></div>
   </section>`;
 }
 export function tickOffers(root) {
@@ -127,7 +127,7 @@ export function sponsoredBreak(seconds = 6, title = "Your reward is almost ready
 
 /* ------------------------------------------------------------------ market mood meter (needle gauge) */
 /** Semicircle gauge: 0 = strong bearish (left), 100 = strong bullish (right). */
-export function gauge(value, { size = 220, label = "", sub = "" } = {}) {
+export function gauge(value, { size = 220, label = "", sub = "", ends = ["Bearish", "Bullish"] } = {}) {
   const v = Math.max(0, Math.min(100, Number(value) || 50));
   const ang = -90 + v * 1.8;
   const seg = (a0, a1, c) => {
@@ -141,7 +141,7 @@ export function gauge(value, { size = 220, label = "", sub = "" } = {}) {
       ${seg(0, 35, "#EA3943")}${seg(36, 71, "#F0766E")}${seg(72, 107, "#8A94A8")}${seg(108, 143, "#5BD49A")}${seg(144, 180, "#16C784")}
       <g class="gauge-needle" style="transform:rotate(${ang}deg)"><path d="M97 100 L100 26 L103 100 Z" fill="currentColor"/></g>
       <circle cx="100" cy="100" r="9" fill="currentColor"/><circle cx="100" cy="100" r="4" fill="var(--bg)"/>
-      <text x="16" y="116" font-size="10" fill="#EA3943">Bearish</text><text x="184" y="116" font-size="10" fill="#16C784" text-anchor="end">Bullish</text>
+      <text x="16" y="116" font-size="10" fill="#EA3943">${ends[0]}</text><text x="184" y="116" font-size="10" fill="#16C784" text-anchor="end">${ends[1]}</text>
     </svg>
     <div class="gauge-v ${cls}">${Math.round(v)}</div>${label ? `<div class="gauge-l">${label}</div>` : ""}${sub ? `<div class="gauge-s">${sub}</div>` : ""}</div>`);
 }
@@ -155,11 +155,41 @@ export function meterPanel(m, group = "crypto") {
     <div class="panel-head"><h2>🧭 Market mood meter</h2><span class="note">1H scanner · live</span></div>
     <div class="meter-top">${gauge(m.overall.value, { size: 230, label: "All markets · " + m.overall.label })}
       <div class="meter-mini">${Object.entries(m.groups).map(([k, x]) => `<button type="button" data-meter="${k}" aria-pressed="${k === group}" class="mm">${gauge(x.value, { size: 110, label: x.name })}</button>`).join("")}</div></div>
+    ${m.dxy ? dxyRow(m.dxy) : ""}
     <div class="grid-2 meter-lists">
       <div><h3 class="up">📈 Strongest bullish · ${g.name}</h3><div class="list">${g.strong_bullish.length ? g.strong_bullish.map(row).join("") : '<p class="note">No strong bullish market right now.</p>'}</div></div>
       <div><h3 class="down">📉 Strongest bearish · ${g.name}</h3><div class="list">${g.strong_bearish.length ? g.strong_bearish.map(row).join("") : '<p class="note">No strong bearish market right now.</p>'}</div></div>
     </div>
     <p class="note" style="margin:8px 0 0">${g.bullish} bullish · ${g.bearish} bearish of ${g.total} ${g.name.toLowerCase()} markets on the 1-hour chart.</p></section>`);
+}
+
+const FLAG = { USD: "🇺🇸", EUR: "🇪🇺", GBP: "🇬🇧", JPY: "🇯🇵", CHF: "🇨🇭", AUD: "🇦🇺", CAD: "🇨🇦", NZD: "🇳🇿" };
+
+/** US Dollar Index (DXY) needle with what it means for gold, EUR/USD and Bitcoin. */
+function dxyRow(d) {
+  const ch = d.change_pct != null ? ` <span class="${d.change_pct >= 0 ? "up" : "down"}">${d.change_pct >= 0 ? "+" : ""}${num(d.change_pct, 2)}%</span>` : "";
+  const what = d.value >= 58 ? "The dollar is strong: usually a headwind for gold, EUR/USD and Bitcoin."
+    : d.value <= 42 ? "The dollar is weak: usually supportive for gold, EUR/USD and Bitcoin."
+    : "The dollar is neutral: no strong push on gold, EUR/USD or Bitcoin.";
+  return `<a class="dxy-row" href="${detailHref("indices", "DXY", "1h")}">${gauge(d.value, { size: 150, label: "🇺🇸 DXY · " + d.label })}
+    <span class="dxy-txt"><b>US Dollar Index${d.price != null ? " · " + num(d.price, 2) : ""}</b>${ch}<span class="muted">${what}</span><span class="note">Main market trend from the 1H, 4H and 1D scanner.</span></span></a>`;
+}
+
+/** Currency strength as 8 analog needles (0 = weakest, 100 = strongest) + the strongest-vs-weakest idea. */
+export function currencyDials(rows, { size = 112 } = {}) {
+  return raw(`<div class="cur-dials">${(rows || []).map((r) => {
+    const v = r.value != null ? r.value : Math.round((r.strength || 5) * 10);
+    return `<div class="cur-dial">${gauge(v, { size, label: (FLAG[r.currency] || "") + " " + r.currency, ends: ["Weak", "Strong"] })}<span class="${(r.change_pct || 0) >= 0 ? "up" : "down"} small">${(r.change_pct || 0) >= 0 ? "+" : ""}${num(r.change_pct || 0, 2)}%</span></div>`;
+  }).join("")}</div>`);
+}
+export function currencyPanel(cs) {
+  if (!cs || !cs.rows || !cs.rows.length) return "";
+  const i = cs.idea || {};
+  return raw(`<section class="panel cur-panel">
+    <div class="panel-head"><h2>💪 Currency strength meter</h2><a class="note" href="#/strength">${(cs.tf || "1h").toUpperCase()} · open the full meter →</a></div>
+    ${currencyDials(cs.rows)}
+    ${i.pair ? `<a class="banner upgrade" href="${detailHref("forex", i.pair, cs.tf || "1h")}" style="margin:12px 0 0"><span class="emo">💡</span><span><b>${esc(i.pair)}: ${esc(i.bias)}</b><span class="muted">${esc(i.text || "")}</span></span><span class="tag ${/BUY/i.test(i.bias) ? "bull" : "bear"}">${esc(i.bias)}</span></a>` : ""}
+  </section>`);
 }
 
 /** Analog + digital meter for the Gold / BTC deep analysis: a dial with ticks and a needle, and a digital
@@ -196,7 +226,7 @@ export function dialMeter(score, { verdict = "", confidence = null, size = 300, 
 
 /* ------------------------------------------------------------------ 💎 Elite Pro (sold in the Telegram bot) */
 export const PRO_FEATURES = ["Everything in Elite: app, web app and website", "Every VIP signal sent to your Telegram the second it's published",
-  "Target-hit alerts: TP1, TP2, TP3… and 'move SL to entry'", "Choose your rooms: Forex & Gold, Crypto Scalping, Crypto Futures",
+  "Target-hit alerts: TP1, TP2, TP3… and 'move SL to entry'", "Choose your rooms: Forex & Gold, Crypto Futures, or both",
   "Turn the Telegram alerts on or off whenever you like", "Priority support from the Alice team"];
 export function proInfo(cfg) {
   const p = (cfg && cfg.elite_pro) || {};

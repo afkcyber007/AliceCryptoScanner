@@ -139,7 +139,7 @@ async function render() {
   updateAd();
 }
 /* ------------------------------------------------------------------ members only: Premium or Elite (no free trial) */
-const OPEN_ROUTES = /^\/(upgrade|telegram|elite-pro|pay\/|payments|profile|edit-profile|password|delete|contact|install|notifications|language|login|signup|forgot|rewards|spin|exchanges)/;
+const OPEN_ROUTES = /^\/(vip|upgrade|telegram|elite-pro|pay\/|payments|profile|edit-profile|password|delete|contact|install|notifications|language|login|signup|forgot|rewards|spin|exchanges)/;
 const TRIAL_DAYS = 0;          // the server decides (TRIAL_DAYS setting); default: no free trial
 function access() {
   const u = session.user;
@@ -151,7 +151,7 @@ function daysLeft() {
   const end = Number((session.user || {}).trial_ends_at || 0);
   return end ? Math.max(0, Math.ceil((end - Date.now()) / 864e5)) : TRIAL_DAYS;
 }
-const PERKS = ["Every market scored 0 to 100 on every timeframe", "VIP signal rooms: forex & gold, crypto scalping and futures",
+const PERKS = ["Every market scored 0 to 100 on every timeframe", "VIP signal rooms: forex & gold and crypto futures",
   "Gold and BTC deep analysis, AI chart analyzer and whale radar", "Alerts, news, calendar and all pro tools"];
 function gateFor(path) {
   if (OPEN_ROUTES.test(path)) return "";

@@ -940,7 +940,7 @@ aside .tg-cta .btn { width: 100%; }
 .mm-note { margin: 12px 0 0; font-size: 13px; }
 @media (max-width: 860px) { .mm-top { grid-template-columns: 1fr; } .mm-groups { grid-template-columns: repeat(2, 1fr); } .mm-lists { grid-template-columns: 1fr; } }
 /* ---------------------------------------------------------------- VIP rooms (website) */
-.vip-rooms-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.vip-rooms-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
 .vip-rooms-grid.single { grid-template-columns: 1fr; max-width: 760px; }
 .vip-room { border-radius: 20px; padding: 22px; border: 1px solid var(--line); background: var(--s1); display: flex; flex-direction: column; gap: 10px; }
 .vip-room.fx { border-color: rgba(30,107,255,.55); background: linear-gradient(170deg, rgba(30,107,255,.14), transparent 60%), var(--s1); }
@@ -1011,3 +1011,16 @@ aside .tg-cta .btn { width: 100%; }
 .plan.pro .btn-tg { font-size: 15px; padding-left: 10px; padding-right: 10px; }
 .plans.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 1000px) { .plans.three { grid-template-columns: 1fr; max-width: 560px; margin-inline: auto; } }
+/* DXY + currency strength needles (home meter and the currency strength page) */
+.mm-dxy, .mm-cur { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line-soft); }
+.mm-dxy h3, .mm-cur h3 { font: 700 1.1rem var(--display); margin: 0 0 12px; }
+.mm-dxy-in { display: flex; align-items: center; gap: 18px; }
+.mm-dxy-in .gauge { width: 170px; flex: 0 0 auto; }
+.mm-dxy-in p { margin: 0; color: var(--text2); }
+.cur-dials { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; margin: 4px 0 14px; }
+.cur-dial { display: flex; flex-direction: column; align-items: center; padding: 8px 4px 10px; border-radius: 14px; background: var(--s2, rgba(255,255,255,.04)); border: 1px solid var(--line-soft); }
+.cur-dial .gauge { width: 118px; }
+.cur-dial .gauge-l { font-weight: 700; }
+.cur-dial small { font-size: 12px; margin-top: 2px; }
+@media (max-width: 560px) { .mm-dxy-in { flex-direction: column; text-align: center; } .cur-dials { grid-template-columns: repeat(2, 1fr); } }
+#csm-note { margin-top: 14px; }

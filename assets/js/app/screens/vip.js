@@ -1,4 +1,4 @@
-/* VIP Signal Rooms: Forex & Gold room, Crypto room (Scalping + Futures). Elite only. */
+/* VIP Signal Rooms: Forex & Gold room and Crypto Futures room. Live signals: Elite only; everyone sees the results. */
 import { html, raw, api, session, toast, copy, skeleton, errorBox, ago, icon, featList, loadConfig } from "../core.js";
 import { proInfo } from "../components.js";
 
@@ -6,10 +6,9 @@ let cfgCache = {};
 loadConfig().then((c) => { cfgCache = c || {}; }).catch(() => {});
 import * as push from "../push.js";
 
-const ROOM_OF = { forex: "forex", crypto_scalp: "crypto", crypto_futures: "crypto" };
+const ROOM_OF = { forex: "forex", crypto_futures: "crypto" };
 const PERKS = ["Forex & Gold VIP: 5–7 entries a day + gold scalps in London and New York",
-  "Crypto Scalping: fast entries on the Binance coins that are moving now",
-  "Crypto Futures: 5 targets, stop to break-even after TP2",
+  "Crypto Futures: long and short entries with 5 targets, stop to break-even after TP2",
   "Instant alerts on your phone and in the browser",
   "Every result tracked on real candles: TP hits and stops"];
 
@@ -45,6 +44,7 @@ function card(it) {
 export default async function vip(ctx) {
   ctx.top({ title: "VIP Signal Rooms", sub: "Forex, gold and crypto signals · Elite" });
   let feed = ctx.params.feed && ROOM_OF[ctx.params.feed] ? ctx.params.feed : (ctx.query.feed || "forex");
+  if (feed === "crypto_scalp") feed = "crypto_futures";            // the scalping room was retired
   if (!ROOM_OF[feed]) feed = "forex";
   let data = null, err = null, busy = false;
   const room = () => ROOM_OF[feed];
@@ -58,10 +58,7 @@ export default async function vip(ctx) {
     ctx.render(html`
       <div class="tabs vip-rooms" role="group" aria-label="Room">
         <button type="button" data-room="forex" aria-pressed="${room() === "forex"}">💹 Forex & Gold Room</button>
-        <button type="button" data-room="crypto" aria-pressed="${room() === "crypto"}">₿ Crypto Room</button></div>
-      ${room() === "crypto" ? html`<div class="tabs small" role="group" aria-label="Crypto feed">
-        <button type="button" data-feed="crypto_scalp" aria-pressed="${feed === "crypto_scalp"}">⚡ Scalping</button>
-        <button type="button" data-feed="crypto_futures" aria-pressed="${feed === "crypto_futures"}">🏦 Futures</button></div>` : ""}
+        <button type="button" data-room="crypto" aria-pressed="${room() === "crypto"}">🏦 Crypto Futures Room</button></div>
       ${!data ? skeleton(4, 140) : html`
       <section class="panel vip-head ${room()}">
         <div class="panel-head"><h2>${f.emoji} ${f.title}</h2>${data.access ? html`<button class="btn btn-sm ${f.alerts ? "btn-gold" : "btn-line"}" data-alerts ${busy ? raw("disabled") : ""}>${f.alerts ? "🔔 Alerts on" : "🔕 Turn on alerts"}</button>` : html`<span class="tag gold">👑 Elite</span>`}</div>
@@ -76,21 +73,21 @@ export default async function vip(ctx) {
       </section>
       ${session.user && session.user.pro ? html`<a class="banner pro-banner" href="#/elite-pro"><span class="emo">💎</span><span><b>Elite Pro is active</b><span class="muted">These signals also arrive in your Telegram. Tap to manage your rooms.</span></span>${icon.chev}</a>`
         : html`<button type="button" class="banner pro-banner" data-elitepro><span class="emo">💎</span><span><b>Get these signals in Telegram — Elite Pro</b><span class="muted">Every entry and every target hit, instantly. ${proInfo(cfgCache).monthly} USDT a month.</span></span>${icon.chev}</button>`}
-      ${!data.access ? html`<div class="gate"><div class="emo">👑</div><h2>VIP Signal Rooms are for Elite members</h2>
-        <p>See every entry, target and stop the moment it's published, with instant alerts. The results below are real and tracked automatically.</p>${featList(PERKS)}
-        <div class="btn-row" style="justify-content:center"><a class="btn btn-gold" href="#/upgrade?plan=elite">Get Elite · 15 USDT a month</a></div>
-        <p class="note">Or 90 USDT a year (save 50%).</p></div>` : ""}
+      ${!data.access ? html`<div class="gate vip-gate"><div class="emo">🔒</div><h2>${data.live_count ? data.live_count + " live signal" + (data.live_count === 1 ? " is" : "s are") + " running right now" : "Live signals are for Elite members"}</h2>
+        <p>Elite members see every entry, target and stop the moment it's published, with instant alerts. Below are the real results of this room, tracked automatically on live prices.</p>${featList(PERKS)}
+        <div class="btn-row" style="justify-content:center"><a class="btn btn-gold" href="#/upgrade?plan=elite">👑 Get Elite · 15 USDT a month</a></div>
+        <p class="note">Or 90 USDT a year (save 50%).</p></div>` : html`
       <h3 class="vip-h">● Live signals <span class="note">${active.length}</span></h3>
-      ${active.length ? html`<div class="grid-2">${active.map(card)}</div>` : html`<div class="panel"><div class="empty"><b>Waiting for the best entries</b>The engine only publishes when every filter agrees. Turn on alerts and you'll know the moment a signal is posted.</div></div>`}
+      ${active.length ? html`<div class="grid-2">${active.map(card)}</div>` : html`<div class="panel"><div class="empty"><b>Waiting for the best entries</b>The engine only publishes its strongest setups. Turn on alerts and you'll know the moment a signal is posted.</div></div>`}`}
       ${(data.recent_wins || []).length ? html`<h3 class="vip-h">🏆 Latest targets hit</h3><div class="vip-wins">${data.recent_wins.map((w) => html`<span><b>${w.display}</b> ${w.side} ✅ ${w.result} hit${w.running ? " · live" : ""} <em>+${w.gain}${w.unit === "pips" ? " pips" : "%"}</em></span>`)}</div>` : ""}
-      ${closed.length ? html`<h3 class="vip-h">Closed (last 14 days)</h3><div class="grid-2">${closed.slice(0, 20).map(card)}</div>` : ""}`}`);
+      ${closed.length ? html`<h3 class="vip-h">📊 Results (last 14 days)</h3><div class="grid-2">${closed.slice(0, 20).map(card)}</div>` : !data.access ? html`<div class="panel"><div class="empty"><b>The first results appear here soon</b>Every signal is tracked to its targets or its stop.</div></div>` : ""}`}`);
   };
 
   const load = async () => {
     try { data = await api("/api/vip/" + feed); err = null; } catch (e) { err = e; }
     if (ctx.alive) draw();
   };
-  ctx.on("[data-room]", "click", (e, b) => { feed = b.dataset.room === "forex" ? "forex" : "crypto_scalp"; data = null; draw(); load(); history.replaceState(null, "", "#/vip/" + feed); });
+  ctx.on("[data-room]", "click", (e, b) => { feed = b.dataset.room === "forex" ? "forex" : "crypto_futures"; data = null; draw(); load(); history.replaceState(null, "", "#/vip/" + feed); });
   ctx.on("[data-feed]", "click", (e, b) => { feed = b.dataset.feed; data = null; draw(); load(); history.replaceState(null, "", "#/vip/" + feed); });
   ctx.on("[data-copy]", "click", (e, b) => { const it = data.items.find((x) => String(x.id) === b.dataset.copy); if (it && it.text) copy(it.text, "Signal copied"); });
   ctx.on("[data-alerts]", "click", async () => {
