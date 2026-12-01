@@ -654,3 +654,7 @@ body.in-app .fab-support .fab-ic { display: grid; }
 .lf-row b { color: var(--bull, #2fbf71); width: 28px; text-align: right; }
 .lf-lock { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 700; background: rgba(10,14,22,.35); }
 .lockfeat .btn-row { margin-top: 12px; }
+.vip-lock { margin-top: 14px; }
+.vip-lock .lf-row em { font-style: normal; flex: none; }
+.vip-lock .lf-row span:nth-child(3) { flex: 1; background: linear-gradient(90deg, #e5484d, #8b93a7, #2fbf71); }
+.vip-lock .lf-row span:first-child { flex: 0 0 30%; }

@@ -1065,5 +1065,104 @@
   "🔒 Débloqué avec Premium ou Elite",
   "🔒 Открывается с Premium или Elite",
   "🔒 Premium veya Elite ile açılır"
+ ],
+ "Every entry, stop loss and target in this room, the moment it's published, with instant alerts.": [
+  "اس روم کی ہر انٹری، اسٹاپ لاس اور ٹارگٹ، شائع ہوتے ہی، فوری الرٹس کے ساتھ۔",
+  "इस रूम की हर एंट्री, स्टॉप लॉस और टारगेट, प्रकाशित होते ही, तुरंत अलर्ट के साथ।",
+  "كل دخول ووقف خسارة وهدف في هذه الغرفة لحظة نشره، مع تنبيهات فورية.",
+  "本房间的每个入场、止损和目标，一发布即可看到，并有即时提醒。",
+  "Cada entrada, stop loss y objetivo de esta sala en cuanto se publica, con alertas al instante.",
+  "Cada entrada, stop loss e alvo desta sala assim que é publicado, com alertas na hora.",
+  "Chaque entrée, stop loss et objectif de ce salon dès sa publication, avec des alertes instantanées.",
+  "Каждый вход, стоп-лосс и цель этой комнаты сразу после публикации, с мгновенными оповещениями.",
+  "Bu odadaki her giriş, zarar durdur ve hedef, yayınlandığı anda, anlık alarmlarla."
+ ],
+ "Or 90 USDT a year (save 50%). The win rate and targets above are tracked automatically on live prices.": [
+  "یا 90 USDT سالانہ (50% بچت)۔ اوپر دیا گیا وِن ریٹ اور ٹارگٹس لائیو قیمتوں پر خودکار طور پر ٹریک ہوتے ہیں۔",
+  "या 90 USDT सालाना (50% बचत)। ऊपर दिया गया विन रेट और टारगेट लाइव कीमतों पर अपने-आप ट्रैक होते हैं।",
+  "أو 90 USDT سنوياً (وفّر 50%). نسبة الربح والأهداف أعلاه تُتابَع تلقائياً على الأسعار المباشرة.",
+  "或每年 90 USDT（省 50%）。上方的胜率和目标均按实时价格自动跟踪。",
+  "O 90 USDT al año (ahorra 50%). La tasa de acierto y los objetivos de arriba se siguen automáticamente con precios en vivo.",
+  "Ou 90 USDT por ano (economize 50%). A taxa de acerto e os alvos acima são acompanhados automaticamente com preços ao vivo.",
+  "Ou 90 USDT par an (50 % d'économie). Le taux de réussite et les objectifs ci-dessus sont suivis automatiquement sur les prix en direct.",
+  "Или 90 USDT в год (экономия 50%). Процент побед и цели выше отслеживаются автоматически по живым ценам.",
+  "Ya da yıllık 90 USDT (%50 tasarruf). Yukarıdaki kazanma oranı ve hedefler canlı fiyatlarla otomatik takip edilir."
+ ],
+ "Live signals are for Elite members": [
+  "لائیو سگنلز ایلیٹ ممبرز کے لیے ہیں",
+  "लाइव सिग्नल Elite मेंबर्स के लिए हैं",
+  "الإشارات المباشرة لأعضاء Elite",
+  "实时信号仅限 Elite 会员",
+  "Las señales en vivo son para miembros Elite",
+  "Os sinais ao vivo são para membros Elite",
+  "Les signaux en direct sont réservés aux membres Elite",
+  "Живые сигналы только для участников Elite",
+  "Canlı sinyaller Elite üyeler içindir"
+ ],
+ "{n} live signals are running right now": [
+  "اس وقت {n} لائیو سگنلز چل رہے ہیں",
+  "इस समय {n} लाइव सिग्नल चल रहे हैं",
+  "هناك {n} إشارات مباشرة تعمل الآن",
+  "目前有 {n} 个实时信号正在运行",
+  "Hay {n} señales en vivo en curso ahora mismo",
+  "{n} sinais ao vivo estão rodando agora",
+  "{n} signaux en direct sont en cours en ce moment",
+  "Сейчас работают {n} живых сигналов",
+  "Şu anda {n} canlı sinyal çalışıyor"
+ ],
+ "{n} live signal is running right now": [
+  "اس وقت {n} لائیو سگنل چل رہا ہے",
+  "इस समय {n} लाइव सिग्नल चल रहा है",
+  "هناك {n} إشارة مباشرة تعمل الآن",
+  "目前有 {n} 个实时信号正在运行",
+  "Hay {n} señal en vivo en curso ahora mismo",
+  "{n} sinal ao vivo está rodando agora",
+  "{n} signal en direct est en cours en ce moment",
+  "Сейчас работает {n} живой сигнал",
+  "Şu anda {n} canlı sinyal çalışıyor"
+ ],
+ "Forex & Gold VIP: 5–7 entries a day + gold scalps in London and New York": [
+  "فاریکس اور گولڈ VIP: روزانہ 5–7 انٹریز + لندن اور نیویارک میں گولڈ اسکیلپس",
+  "फ़ॉरेक्स और गोल्ड VIP: रोज़ 5–7 एंट्री + लंदन और न्यूयॉर्क में गोल्ड स्कैल्प",
+  "VIP الفوركس والذهب: 5–7 صفقات يومياً + مضاربات سريعة على الذهب في جلستي لندن ونيويورك",
+  "外汇与黄金 VIP：每天 5–7 个入场 + 伦敦和纽约时段黄金短线",
+  "VIP Forex y Oro: 5–7 entradas al día + scalps de oro en Londres y Nueva York",
+  "VIP Forex e Ouro: 5–7 entradas por dia + scalps de ouro em Londres e Nova York",
+  "VIP Forex & Or : 5 à 7 entrées par jour + scalps sur l'or à Londres et New York",
+  "VIP Форекс и золото: 5–7 входов в день + скальпинг золота в Лондоне и Нью-Йорке",
+  "Forex ve Altın VIP: günde 5–7 giriş + Londra ve New York'ta altın scalp işlemleri"
+ ],
+ "Crypto Futures: long and short entries with 5 targets, stop to break-even after TP2": [
+  "کرپٹو فیوچرز: 5 ٹارگٹس کے ساتھ لانگ اور شارٹ انٹریز، TP2 کے بعد اسٹاپ بریک ایون پر",
+  "क्रिप्टो फ़्यूचर्स: 5 टारगेट के साथ लॉन्ग और शॉर्ट एंट्री, TP2 के बाद स्टॉप ब्रेक-ईवन पर",
+  "العقود الآجلة للعملات الرقمية: صفقات شراء وبيع مع 5 أهداف، ووقف الخسارة عند التعادل بعد TP2",
+  "加密期货：多空入场，5 个目标，TP2 后止损移至保本",
+  "Futuros cripto: entradas largas y cortas con 5 objetivos, stop a break-even tras TP2",
+  "Futuros cripto: entradas de compra e venda com 5 alvos, stop no break-even após o TP2",
+  "Futures crypto : entrées long et short avec 5 objectifs, stop au point mort après TP2",
+  "Крипто-фьючерсы: лонги и шорты с 5 целями, стоп в безубыток после TP2",
+  "Kripto vadeli: 5 hedefli long ve short girişler, TP2 sonrası stop başa baş noktasına"
+ ],
+ "Instant alerts on your phone and in the browser": [
+  "آپ کے فون اور براؤزر میں فوری الرٹس",
+  "आपके फ़ोन और ब्राउज़र में तुरंत अलर्ट",
+  "تنبيهات فورية على هاتفك وفي المتصفح",
+  "手机和浏览器即时提醒",
+  "Alertas instantáneas en tu móvil y en el navegador",
+  "Alertas instantâneos no celular e no navegador",
+  "Alertes instantanées sur votre téléphone et dans le navigateur",
+  "Мгновенные оповещения на телефоне и в браузере",
+  "Telefonunda ve tarayıcıda anlık alarmlar"
+ ],
+ "Every result tracked on real candles: TP hits and stops": [
+  "ہر نتیجہ اصل کینڈلز پر ٹریک: TP ہٹس اور اسٹاپس",
+  "हर नतीजा असली कैंडल्स पर ट्रैक: TP हिट और स्टॉप",
+  "كل نتيجة تُتابَع على شموع حقيقية: الأهداف المحققة ووقف الخسارة",
+  "每个结果都按真实 K 线跟踪：止盈命中与止损",
+  "Cada resultado seguido en velas reales: TP alcanzados y stops",
+  "Cada resultado acompanhado em candles reais: TPs atingidos e stops",
+  "Chaque résultat suivi sur de vraies bougies : TP atteints et stops",
+  "Каждый результат отслеживается по реальным свечам: тейки и стопы",
+  "Her sonuç gerçek mumlarda takip edilir: TP'ler ve stoplar"
  ]
 }

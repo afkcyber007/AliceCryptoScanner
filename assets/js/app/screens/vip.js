@@ -1,4 +1,4 @@
-/* VIP Signal Rooms: Forex & Gold room and Crypto Futures room. Live signals: Elite only; everyone sees the results. */
+/* VIP Signal Rooms: Forex & Gold room and Crypto Futures room. Trades: Elite only; everyone sees the results summary. */
 import { html, raw, api, session, toast, copy, skeleton, errorBox, ago, icon, featList, loadConfig } from "../core.js";
 import { proInfo } from "../components.js";
 
@@ -73,14 +73,20 @@ export default async function vip(ctx) {
       </section>
       ${session.user && session.user.pro ? html`<a class="banner pro-banner" href="#/elite-pro"><span class="emo">💎</span><span><b>Elite Pro is active</b><span class="muted">These signals also arrive in your Telegram. Tap to manage your rooms.</span></span>${icon.chev}</a>`
         : html`<button type="button" class="banner pro-banner" data-elitepro><span class="emo">💎</span><span><b>Get these signals in Telegram — Elite Pro</b><span class="muted">Every entry and every target hit, instantly. ${proInfo(cfgCache).monthly} USDT a month.</span></span>${icon.chev}</button>`}
-      ${!data.access ? html`<div class="gate vip-gate"><div class="emo">🔒</div><h2>${data.live_count ? data.live_count + " live signal" + (data.live_count === 1 ? " is" : "s are") + " running right now" : "Live signals are for Elite members"}</h2>
-        <p>Elite members see every entry, target and stop the moment it's published, with instant alerts. Below are the real results of this room, tracked automatically on live prices.</p>${featList(PERKS)}
-        <div class="btn-row" style="justify-content:center"><a class="btn btn-gold" href="#/upgrade?plan=elite">👑 Get Elite · 15 USDT a month</a></div>
-        <p class="note">Or 90 USDT a year (save 50%).</p></div>` : html`
+      ${!data.access ? html`<div class="paywall lockfeat vip-lock">
+        <div class="lf-emo">${room() === "forex" ? "💹" : "🏦"}<i>🔒</i></div>
+        <span class="tag gold">👑 Elite feature</span>
+        <h1>${data.live_count ? data.live_count + " live signal" + (data.live_count === 1 ? " is" : "s are") + " running right now" : "Live signals are for Elite members"}</h1>
+        <p class="muted">Every entry, stop loss and target in this room, the moment it's published, with instant alerts.</p>
+        <div class="lf-peek" aria-hidden="true"><div class="lf-blur">${[["BUY", 72], ["SELL", 38], ["BUY", 64]].map(([side, v]) => html`<div class="lf-row"><span></span><em class="tag ${side === "BUY" ? "bull" : "bear"}">${side}</em><span></span><b>TP${v > 60 ? 2 : 1}</b></div>`)}</div><div class="lf-lock">🔒 Unlocks with Elite</div></div>
+        <h2 class="lf-sub">What you get</h2>${featList(PERKS)}
+        ${data.need === "signup" ? html`<p class="note">Create your account first, then choose your plan.</p><div class="btn-row" style="justify-content:center"><a class="btn btn-gold" href="#/signup">Create account</a><a class="btn btn-line" href="#/login">I have an account</a></div>` : ""}
+        <div class="btn-row" style="justify-content:center"><a class="btn btn-gold" href="#/upgrade?plan=elite">Get Elite · 15 USDT a month</a><a class="btn btn-line" href="#/upgrade">See all plans</a></div>
+        <p class="note">Or 90 USDT a year (save 50%). The win rate and targets above are tracked automatically on live prices.</p></div>` : html`
       <h3 class="vip-h">● Live signals <span class="note">${active.length}</span></h3>
-      ${active.length ? html`<div class="grid-2">${active.map(card)}</div>` : html`<div class="panel"><div class="empty"><b>Waiting for the best entries</b>The engine only publishes its strongest setups. Turn on alerts and you'll know the moment a signal is posted.</div></div>`}`}
+      ${active.length ? html`<div class="grid-2">${active.map(card)}</div>` : html`<div class="panel"><div class="empty"><b>Waiting for the best entries</b>The engine only publishes its strongest setups. Turn on alerts and you'll know the moment a signal is posted.</div></div>`}
       ${(data.recent_wins || []).length ? html`<h3 class="vip-h">🏆 Latest targets hit</h3><div class="vip-wins">${data.recent_wins.map((w) => html`<span><b>${w.display}</b> ${w.side} ✅ ${w.result} hit${w.running ? " · live" : ""} <em>+${w.gain}${w.unit === "pips" ? " pips" : "%"}</em></span>`)}</div>` : ""}
-      ${closed.length ? html`<h3 class="vip-h">📊 Results (last 14 days)</h3><div class="grid-2">${closed.slice(0, 20).map(card)}</div>` : !data.access ? html`<div class="panel"><div class="empty"><b>The first results appear here soon</b>Every signal is tracked to its targets or its stop.</div></div>` : ""}`}`);
+      ${closed.length ? html`<h3 class="vip-h">📊 Results (last 14 days)</h3><div class="grid-2">${closed.slice(0, 20).map(card)}</div>` : ""}`}`}`);
   };
 
   const load = async () => {
